@@ -48,14 +48,14 @@ Local:
 
 ### 2.2. Producción (cuando se abra)
 
-| Pieza           | Host                    |
-| --------------- | ----------------------- |
-| Web corporativa | `km0lab.com` / `www`    |
-| App             | `app.km0lab.com`        |
-| km0lab-api      | `api.km0lab.com`        |
-| events-query    | `eventquery.km0lab.com` |
+| Pieza           | Host                                   |
+| --------------- | -------------------------------------- |
+| Web corporativa | `km0lab.com` / `www`                   |
+| App             | `app.km0lab.com`                       |
+| km0lab-api      | `api.km0lab.com`                       |
+| events-query    | la de UAT, `eventquery.uat.km0lab.com` |
 
-Mismo patrón que UAT: se quita el segmento `.uat`.
+Mismo patrón que UAT para la app y la API de usuarios: se quita el segmento `.uat`. La agenda no: producción usa la de UAT.
 
 ### 2.3. Correo (transaccional / OTP)
 
@@ -107,13 +107,11 @@ repo que despliega, con el OK previo en UAT.
 | ------------------------------ | ------------------------------------ | ----------------------------------- |
 | Local (`localhost:5173`)       | `http://localhost:8000`              | local, UAT o prod (según `.env`)    |
 | App UAT (`app.uat.km0lab.com`) | `https://api.uat.km0lab.com`         | `https://eventquery.uat.km0lab.com` |
-| App prod (`app.km0lab.com`)    | `https://api.km0lab.com`             | `https://eventquery.km0lab.com`     |
+| App prod (`app.km0lab.com`)    | `https://api.km0lab.com`             | `https://eventquery.uat.km0lab.com` |
 
-La app de Android se compila solo desde `main` y habla solo con producción (`api.km0lab.com`, enlaces de `app.km0lab.com`). UAT se prueba en la web. Ver `docs/ANDROID-RELEASE.md`.
+La app de Android se compila solo desde `main`. La API de usuarios y los enlaces son de producción (`api.km0lab.com`, `app.km0lab.com`). La agenda y las noticias son las de UAT. Ver `docs/ANDROID-RELEASE.md`.
 
-**Plan B (acordado):** UAT tiene su propio host de events-query
-(`eventquery.uat…`), no reutiliza el de prod como destino fijo de la app
-UAT.
+**Agenda:** producción y UAT usan la misma, `https://eventquery.uat.km0lab.com`. `eventquery.km0lab.com` no existe.
 
 ---
 

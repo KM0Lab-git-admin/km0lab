@@ -130,6 +130,7 @@ Sin ese fichero las compilaciones no se firman (sirve para depurar).
 | Android objetivo        | `targetSdkVersion 36`                                      |
 | Permisos                | `INTERNET` y `CAMERA`                                      |
 | API a la que habla      | Producción: `https://api.km0lab.com`                       |
+| Agenda y noticias       | La de UAT: `https://eventquery.uat.km0lab.com`             |
 | Enlaces que abre la app | `https://app.km0lab.com/i` y `https://app.km0lab.com/scan` |
 
 ## Pendiente conocido
