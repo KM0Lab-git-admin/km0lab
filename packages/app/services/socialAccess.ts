@@ -22,7 +22,11 @@ import { currentInviteCode } from '../utils/pendingInvite'
 import { applyAuth, type SideNotice } from './auth'
 import { apiFetch, ApiError, authSchema, messageSchema } from './km0labClient'
 import { clearPendingLinkToken, stashLinkToken } from './linkToken'
-import { getNetworkCredential, NetworkCancelled } from './socialSdk'
+import {
+  getNetworkCredential,
+  NetworkCancelled,
+  preloadNetworkScripts,
+} from './socialSdk'
 
 import type {
   AccessError,
@@ -45,6 +49,11 @@ const isProvider = (value: unknown): value is AccessProvider =>
   PROVIDERS.includes(value as AccessProvider)
 
 let providersRequest: Promise<AuthProviderConfig[]> | null = null
+let cachedProviders: AuthProviderConfig[] | null = null
+let consentHolds = 0
+let appleNonce: { nonce: string; nonce_token: string; at: number } | null = null
+
+const APPLE_NONCE_MS = 8 * 60 * 1000
 
 /**
  * Las redes encendidas para esta plataforma, en el orden de la App. Se
@@ -55,15 +64,17 @@ export const getAuthProviders = (): Promise<AuthProviderConfig[]> => {
     providersRequest = apiFetch<{
       providers?: { provider?: unknown; client_id?: unknown }[]
     }>('/auth/providers')
-      .then((out) =>
-        (out.providers ?? []).flatMap((p) =>
+      .then((out) => {
+        const list = (out.providers ?? []).flatMap((p) =>
           isProvider(p.provider) &&
           typeof p.client_id === 'string' &&
           p.client_id
             ? [{ provider: p.provider, clientId: p.client_id }]
             : []
         )
-      )
+        cachedProviders = list
+        return list
+      })
       .catch(() => {
         providersRequest = null
         return []
@@ -75,6 +86,57 @@ export const getAuthProviders = (): Promise<AuthProviderConfig[]> => {
 /** Solo para las pruebas. */
 export const forgetAuthProviders = (): void => {
   providersRequest = null
+  cachedProviders = null
+}
+
+const cachedConfig = (provider: AccessProvider) =>
+  cachedProviders?.find((p) => p.provider === provider)
+
+const rememberAppleNonce = (nonce: { nonce: string; nonce_token: string }) => {
+  appleNonce = { ...nonce, at: Date.now() }
+}
+
+const refillAppleNonce = async (): Promise<void> => {
+  try {
+    const nonce = await apiFetch<{ nonce: string; nonce_token: string }>(
+      '/auth/social/apple/nonce',
+      { method: 'POST' }
+    )
+    if (consentHolds > 0) rememberAppleNonce(nonce)
+  } catch {
+    // El siguiente intento con Apple lo pedirá al pulsar.
+  }
+}
+
+const takeAppleNonce = () => {
+  const current =
+    appleNonce && Date.now() - appleNonce.at < APPLE_NONCE_MS
+      ? appleNonce
+      : null
+  appleNonce = null
+  if (consentHolds > 0) void refillAppleNonce()
+  return current
+}
+
+/**
+ * La casilla de entrar está marcada: carga las redes encendidas y, si
+ * Apple lo está, pide ya su nonce para que la ventana se abra al pulsar.
+ * Al desmarcar, la función devuelta corta lo que aún no haya empezado.
+ */
+export const holdNetworkScripts = (): (() => void) => {
+  consentHolds += 1
+  void warmNetworks()
+  return () => {
+    consentHolds = Math.max(0, consentHolds - 1)
+  }
+}
+
+const warmNetworks = async (): Promise<void> => {
+  const list = await getAuthProviders()
+  if (consentHolds === 0) return
+  preloadNetworkScripts(list, () => consentHolds > 0)
+  if (consentHolds === 0 || appleNonce) return
+  if (list.some((p) => p.provider === 'apple')) await refillAppleNonce()
 }
 
 // ── Errores de la API → los códigos de la pantalla ────────────────────
@@ -107,12 +169,26 @@ export const accessErrorFrom = (e: unknown): AccessError => {
 // ── Entrar, o enlazar con la sesión abierta ───────────────────────────
 
 const askNetwork = async (provider: AccessProvider) => {
-  const config = (await getAuthProviders()).find((p) => p.provider === provider)
+  const known = cachedConfig(provider)
+  // Apple pide siempre el nonce. Si ya está (casilla marcada), la ventana
+  // se abre en este turno. Google manda un código y no usa nonce.
+  const readyNonce = provider === 'apple' ? takeAppleNonce() : null
+  if (known && (provider !== 'apple' || readyNonce)) {
+    const got = await getNetworkCredential(
+      provider,
+      known.clientId,
+      readyNonce?.nonce
+    )
+    return { ...got, nonceToken: readyNonce?.nonce_token ?? null }
+  }
+  if (readyNonce) rememberAppleNonce(readyNonce)
+  const config =
+    known ?? (await getAuthProviders()).find((p) => p.provider === provider)
   if (!config)
     throw new ApiError(404, 'provider_disabled', { code: 'provider_disabled' })
-  // Apple pide siempre el «nonce» del intento; Google lo comprueba si llega.
-  let nonce: { nonce: string; nonce_token: string } | null = null
-  if (provider !== 'facebook') {
+  let nonce: { nonce: string; nonce_token: string } | null =
+    provider === 'apple' ? takeAppleNonce() : null
+  if (provider === 'apple' && !nonce) {
     nonce = await apiFetch<{ nonce: string; nonce_token: string }>(
       `/auth/social/${provider}/nonce`,
       { method: 'POST' }
@@ -143,7 +219,8 @@ export const loginWithProvider = async (
       method: 'POST',
       body: {
         credential: got.credential,
-        nonce_token: got.nonceToken,
+        code: got.code,
+        nonce_token: got.nonceToken ?? undefined,
         postal_code: postal ?? undefined,
         invite_code: meta?.referralReference?.trim() || currentInviteCode(),
         terms_version: TERMS_VERSION,
@@ -176,7 +253,8 @@ export const linkProvider = async (
       auth: true,
       body: {
         credential: got.credential,
-        nonce_token: got.nonceToken,
+        code: got.code,
+        nonce_token: got.nonceToken ?? undefined,
         terms_version: TERMS_VERSION,
       },
       schema: authSchema,

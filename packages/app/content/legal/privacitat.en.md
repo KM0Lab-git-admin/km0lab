@@ -127,8 +127,8 @@ Only what the App needs to work: your session, language, postal code and town, a
 arrive through an invitation, its code for 30 days so the person who invited you gets their
 points. None of this is used for advertising.
 
-The Google, Facebook and Apple buttons only load when you press one. That company may then
-store its own cookies to sign you in, under its own policy.
+The Google, Facebook and Apple buttons only load when you tick the box to sign in. Those
+companies may then store or read their own cookies to sign you in, under their own policies.
 
 To know how many visits the App gets, we count each visit with the town and the day. We store
 nothing on your device to do this, and no data that identifies you.

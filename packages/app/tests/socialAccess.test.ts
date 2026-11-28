@@ -160,14 +160,32 @@ describe('entrar con una red', () => {
     expect(pendingLinkToken()).toBeNull()
   })
 
+  it('Google: manda el código de la ventana, sin nonce', async () => {
+    network.mockResolvedValue({ code: 'google-code' })
+    const { calls } = mockApi({
+      'GET /auth/providers': providers,
+      'POST /auth/social/google': signedIn(),
+      'PATCH /users/me': { json: apiUser() },
+    })
+
+    const result = await loginWithProvider('google')
+
+    expect(result.error).toBeNull()
+    expect(network).toHaveBeenCalledWith('google', 'google-client', undefined)
+    const social = calls.find((c) => c.path === '/auth/social/google')
+    expect(social?.body).toMatchObject({
+      code: 'google-code',
+      postal_code: '08380',
+      terms_version: TERMS_VERSION,
+    })
+    expect(social?.body).not.toHaveProperty('credential')
+    expect(social?.body).not.toHaveProperty('nonce_token')
+    expect(calls.some((c) => c.path.includes('nonce'))).toBe(false)
+  })
+
   it('cerrar la ventana de la red no es un error', async () => {
     network.mockRejectedValue(new NetworkCancelled())
-    mockApi({
-      'GET /auth/providers': providers,
-      'POST /auth/social/google/nonce': {
-        json: { nonce: 'n', nonce_token: 'nt' },
-      },
-    })
+    mockApi({ 'GET /auth/providers': providers })
     expect(await loginWithProvider('google')).toEqual({
       error: null,
       cancelled: true,
@@ -175,14 +193,11 @@ describe('entrar con una red', () => {
   })
 
   it('cada fallo con su nombre', async () => {
-    network.mockResolvedValue({ credential: 'g' })
+    network.mockResolvedValue({ code: 'google-code' })
     const answer = (status: number, detail: unknown) => {
       forgetAuthProviders()
       mockApi({
         'GET /auth/providers': providers,
-        'POST /auth/social/google/nonce': {
-          json: { nonce: 'n', nonce_token: 'nt' },
-        },
         'POST /auth/social/google': { status, json: { detail } },
       })
       return loginWithProvider('google')
@@ -222,12 +237,9 @@ describe('con la sesión abierta', () => {
         createdAt: 'x',
       },
     })
-    network.mockResolvedValue({ credential: 'g' })
+    network.mockResolvedValue({ code: 'google-code' })
     mockApi({
       'GET /auth/providers': providers,
-      'POST /auth/social/google/nonce': {
-        json: { nonce: 'n', nonce_token: 'nt' },
-      },
       'POST /auth/social/google': {
         status: 401,
         json: { detail: { code: 'provider_failed' } },

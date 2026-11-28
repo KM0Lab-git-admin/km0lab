@@ -45,4 +45,9 @@ export * from './use-territory'
 export * from './use-town-choices'
 export * from './use-scope-content'
 export * from './use-access-consent'
+// La casilla avisa aquí para cargar las redes. El hook del porte no tiene
+// candado: esta envoltura es la pública. OJO: no borres la línea
+// `export * from './use-access-consent'` — sync-lovable.mjs la volvería a
+// añadir (ensureBarrelExport) y el nombre quedaría duplicado.
+export { useAccessConsent } from './use-access-networks'
 export * from './use-legal-document'

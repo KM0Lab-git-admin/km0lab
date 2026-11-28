@@ -128,8 +128,9 @@ Només el necessari perquè l'App funcioni: la sessió, l'idioma, el codi postal
 i, si arribes per una invitació, el seu codi durant 30 dies perquè la persona que et va
 convidar rebi els seus punts. Res d'això serveix per a publicitat.
 
-Els botons de Google, Facebook i Apple només es carreguen quan en prems un. Llavors aquella
-empresa pot guardar galetes seves per fer l'entrada, segons la seva política.
+Els botons de Google, Facebook i Apple només es carreguen quan marques la casella per entrar.
+Llavors aquestes empreses poden guardar o llegir galetes seves per fer l'entrada, segons la
+seva política.
 
 Per saber quantes visites rep l'App, comptem cada visita amb la població i el dia. No
 guardem res al teu dispositiu per fer-ho, ni cap dada que t'identifiqui.

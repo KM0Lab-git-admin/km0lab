@@ -128,8 +128,9 @@ Solo lo necesario para que la App funcione: tu sesión, el idioma, el código po
 población, y, si llegas por una invitación, su código durante 30 días para que la persona que
 te invitó reciba sus puntos. Nada de esto sirve para publicidad.
 
-Los botones de Google, Facebook y Apple solo se cargan cuando pulsas uno. Entonces esa
-empresa puede guardar cookies suyas para hacer la entrada, según su política.
+Los botones de Google, Facebook y Apple solo se cargan cuando marcas la casilla para entrar.
+Entonces esas empresas pueden guardar o leer cookies suyas para hacer la entrada, según su
+política.
 
 Para saber cuántas visitas recibe la App, contamos cada visita con la población y el día. No
 guardamos nada en tu dispositivo para hacerlo, ni ningún dato que te identifique.

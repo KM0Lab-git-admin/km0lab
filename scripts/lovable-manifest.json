@@ -31,6 +31,7 @@
     "packages/app/hooks/use-town-choices.ts",
     "packages/app/hooks/use-preview-state.ts",
     "packages/app/hooks/use-access-doors.ts",
+    "packages/app/hooks/use-access-networks.ts",
     "packages/app/hooks/use-sign-in-methods.ts",
     "packages/app/hooks/useAuth.ts",
     "packages/app/hooks/useFeaturedPromos.ts",
