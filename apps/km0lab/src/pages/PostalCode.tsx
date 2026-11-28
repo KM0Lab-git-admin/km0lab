@@ -34,7 +34,7 @@ const PostalCode = () => {
   const setLocation = useAppStore((s) => s.setLocation)
   const setShowcase = useAppStore((s) => s.setShowcase)
 
-  const [value, setValue] = useState(DEMO_POSTAL_CODE)
+  const [value, setValue] = useState('')
   const [touched, setTouched] = useState(false)
   const [isValidating, setIsValidating] = useState(false)
   const [validationResult, setValidationResult] = useState<
@@ -44,8 +44,7 @@ const PostalCode = () => {
 
   // Demostración (porte de los commits 93cd73f y 926e8c7 de Lovable): el
   // 00000 no es un pueblo, abre la lista de poblaciones y agrupaciones que
-  // da la API. El 00000 que se ve gris al entrar es solo una pista: la
-  // lista se abre cuando lo escribe la persona.
+  // da la API. El campo nace vacío; «00000» solo se ve como ejemplo gris.
   const [choiceOpen, setChoiceOpen] = useState(false)
   const [selectedChoice, setSelectedChoice] = useState<TownChoice | null>(null)
   const [frame, setFrame] = useState<HTMLDivElement | null>(null)
@@ -60,13 +59,12 @@ const PostalCode = () => {
   const townChoices = useTownChoices()
 
   const isNumeric = /^\d*$/.test(value)
-  const isChoiceCode = touched && value === DEMO_POSTAL_CODE
+  const isChoiceCode = value === DEMO_POSTAL_CODE
   const isComplete = value.length === 5 && isNumeric && !isChoiceCode
   const cityName = validationResult === 'found' ? resolvedTown : null
   const showError = touched && !isNumeric
   const showNotFound = validationResult === 'not_found'
   const showConnectionError = validationResult === 'error'
-  const isHintValue = !touched && value === DEMO_POSTAL_CODE
 
   // Ilustración del pueblo (porte del encargo 11 de Lovable). La da la API
   // con el territorio; mientras no esté cargada se ve el mapa de siempre.
@@ -162,13 +160,6 @@ const PostalCode = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value)
     if (!touched) setTouched(true)
-  }
-
-  const handleFocus = () => {
-    if (!touched && value === DEMO_POSTAL_CODE) {
-      setValue('')
-      setTouched(true)
-    }
   }
 
   const enterTown = (postalCode: string, town: string) => {
@@ -344,13 +335,9 @@ const PostalCode = () => {
               placeholder={t('postal.placeholder', lang)}
               value={value}
               onChange={handleChange}
-              onFocus={handleFocus}
               onKeyDown={handleKeyDown}
               enterKeyHint="go"
-              className={cn(
-                'flex-1 bg-transparent font-ui text-lg placeholder:text-muted-foreground/50 outline-none',
-                isHintValue ? 'text-muted-foreground/50' : 'text-foreground'
-              )}
+              className="flex-1 bg-transparent font-ui text-lg text-foreground placeholder:text-muted-foreground/50 outline-none"
             />
           </div>
           {showError && (

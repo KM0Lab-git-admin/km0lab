@@ -39,11 +39,6 @@ const DP = {
   'business.success.mock_note': EMPTY,
   'business.email.access_hint': EMPTY,
   // ── Textos que producción dice distinto que la maqueta ─────────────
-  'postal.subtitle': {
-    ca: 'Per a la demo, utilitza el codi 00000',
-    es: 'Para la demo, utiliza el código 00000',
-    en: 'For the demo, use postal code 00000',
-  } as Dict,
   'postal.placeholder': { ca: '00000', es: '00000', en: '00000' } as Dict,
   // Pantalla «actualiza la app» (docs/VERSIONES.md). Es de producción.
   'update.title': {
@@ -256,11 +251,6 @@ const DP = {
     ca: 'Política de privacitat',
     es: 'Política de privacidad',
     en: 'Privacy policy',
-  } as Dict,
-  'legal.error': {
-    ca: 'No hem pogut carregar el text. Torna-ho a provar.',
-    es: 'No hemos podido cargar el texto. Inténtalo de nuevo.',
-    en: 'We could not load the text. Please try again.',
   } as Dict,
   // «Antes de continuar» (apartado 2): quien ya tenía cuenta.
   'legal.gate.title': {
