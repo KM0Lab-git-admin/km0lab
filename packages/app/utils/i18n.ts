@@ -419,30 +419,65 @@ const D = {
     es: 'Cuando el back‑office confirme la entrega, el canje pasará a redimido.',
     en: 'Once the back‑office confirms delivery, the redemption is marked redeemed.',
   } as Dict,
-  'redeem_merch.cta_request': {
-    ca: 'Sol·licitar bescanvi',
-    es: 'Solicitar canje',
-    en: 'Request redemption',
+  'redeem_merch.cta_continue': {
+    ca: 'Continuar',
+    es: 'Continuar',
+    en: 'Continue',
+  } as Dict,
+  'redeem_merch.cta_confirm': {
+    ca: 'Confirmar bescanvi',
+    es: 'Confirmar canje',
+    en: 'Confirm redemption',
+  } as Dict,
+  'redeem_merch.title_pickup': {
+    ca: 'Tria on el recolliràs',
+    es: 'Elige dónde lo recogerás',
+    en: 'Choose where to pick it up',
+  } as Dict,
+  'redeem_merch.pickup_scanned': {
+    ca: 'On ja has escanejat',
+    es: 'Donde ya has escaneado',
+    en: "Where you've already scanned",
+  } as Dict,
+  'redeem_merch.pickup_others': {
+    ca: 'Altres comerços',
+    es: 'Otros comercios',
+    en: 'Other shops',
+  } as Dict,
+  'redeem_merch.pickup_loading': {
+    ca: 'Carregant comerços…',
+    es: 'Cargando comercios…',
+    en: 'Loading shops…',
+  } as Dict,
+  'redeem_merch.pickup_empty': {
+    ca: 'Encara no hi ha comerços on recollir-lo.',
+    es: 'Aún no hay comercios donde recogerlo.',
+    en: 'There are no shops to pick it up from yet.',
+  } as Dict,
+  'redeem_merch.pickup_error': {
+    ca: 'No s’han pogut carregar els comerços.',
+    es: 'No se han podido cargar los comercios.',
+    en: 'The shops could not be loaded.',
   } as Dict,
   'redeem_merch.status_pending': {
-    ca: 'Pendent de lliurament',
-    es: 'Pendiente de entrega',
-    en: 'Pending delivery',
+    ca: 'De camí',
+    es: 'De camino',
+    en: 'On its way',
   } as Dict,
   'redeem_merch.pending_hint': {
-    ca: 'Consulta aquest bescanvi per recollir el teu premi. Quedarà com a redimit quan es confirmi el lliurament.',
-    es: 'Consulta este canje para recoger tu premio. Quedará como redimido cuando se confirme la entrega.',
-    en: 'Check this redemption to collect your prize. It becomes redeemed once delivery is confirmed.',
+    ca: 'Et direm quan sigui a {shop}.',
+    es: 'Te avisaremos cuando esté en {shop}.',
+    en: "We'll let you know when it's at {shop}.",
   } as Dict,
   'redeem_merch.instructions_pickup': {
-    ca: "Acosta't al comerç indicat i presenta el bescanvi al personal per recollir el premi.",
-    es: 'Acércate al comercio indicado y presenta el canje al personal para recoger el premio.',
-    en: 'Visit the indicated shop and present your redemption to the staff to collect your prize.',
+    ca: 'KM0 LAB portarà el premi a {shop}.',
+    es: 'KM0 LAB llevará el premio a {shop}.',
+    en: 'KM0 LAB will take the reward to {shop}.',
   } as Dict,
   'redeem_merch.instructions_confirm': {
-    ca: 'Quan el back‑office validi el lliurament, rebràs la confirmació i el bescanvi quedarà redimit.',
-    es: 'Cuando el back‑office valide la entrega, recibirás la confirmación y el canje quedará redimido.',
-    en: "Once the back‑office validates delivery, you'll get a confirmation and the redemption is marked redeemed.",
+    ca: 'Quan arribi a la tenda, veuràs aquí el codi per ensenyar al personal.',
+    es: 'Cuando llegue a la tienda, verás aquí el código para enseñar al personal.',
+    en: "Once it arrives at the shop, you'll see the code here to show the staff.",
   } as Dict,
 
   // ── Language screen ──────────────────────────────────────
@@ -611,11 +646,6 @@ const D = {
     es: 'Continuar con {network}',
     en: 'Continue with {network}',
   } as Dict,
-  'access.social.data': {
-    ca: 'Si entres amb una xarxa social, ens dona el teu nom, el teu correu i un identificador del teu compte. No veiem la teva contrasenya ni res més.',
-    es: 'Si entras con una red social, nos da tu nombre, tu correo y un identificador de tu cuenta. No vemos tu contraseña ni nada más.',
-    en: 'If you sign in with a social network, it gives us your name, your email and an identifier for your account. We do not see your password or anything else.',
-  } as Dict,
   'access.social.failed': {
     ca: 'No hem pogut entrar amb {network}. Prova amb una altra forma.',
     es: 'No hemos podido entrar con {network}. Prueba con otra forma.',
@@ -642,26 +672,20 @@ const D = {
     en: 'No connection. Check your network and try again.',
   } as Dict,
   'access.terms.checkbox': {
-    ca: 'Accepto les {terms}.',
-    es: 'Acepto las {terms}.',
-    en: 'I accept the {terms}.',
+    ca: 'Accepto les {terms} i la {privacy}.',
+    es: 'Acepto las {terms} y la {privacy}.',
+    en: 'I accept the {terms} and the {privacy}.',
   } as Dict,
   'access.terms.link': {
     ca: 'condicions del pilot',
     es: 'condiciones del piloto',
     en: 'pilot terms',
   } as Dict,
-  'access.terms.small': {
-    ca: 'KM0 LAB tracta les teves dades per gestionar el teu compte i els teus punts. L’entitat que impulsa el pilot les veu per gestionar-lo. Pots consultar-les, corregir-les o esborrar-les quan vulguis. Més informació a la ',
-    es: 'KM0 LAB trata tus datos para gestionar tu cuenta y tus puntos. La entidad que impulsa el piloto los ve para gestionarlo. Puedes consultarlos, corregirlos o borrarlos cuando quieras. Más información en la ',
-    en: 'KM0 LAB processes your data to manage your account and your points. The organisation promoting the pilot can see it to manage the pilot. You can access, correct or delete it at any time. More information in the ',
-  } as Dict,
   'access.terms.privacy_link': {
     ca: 'política de privacitat',
     es: 'política de privacidad',
     en: 'privacy policy',
   } as Dict,
-  'access.terms.privacy_after': { ca: '.', es: '.', en: '.' } as Dict,
   'access.terms.error': {
     ca: 'Has d’acceptar les condicions per continuar.',
     es: 'Tienes que aceptar las condiciones para continuar.',
@@ -1700,6 +1724,31 @@ const D = {
     ca: 'Comerç / punt de recollida',
     es: 'Comercio / punto de recogida',
     en: 'Shop / pickup point',
+  } as Dict,
+  'redemptions.pickup_at': {
+    ca: 'Recollida a {shop}',
+    es: 'Recogida en {shop}',
+    en: 'Pick up at {shop}',
+  } as Dict,
+  'redemptions.pickup.en_route': {
+    ca: 'De camí',
+    es: 'De camino',
+    en: 'On its way',
+  } as Dict,
+  'redemptions.pickup.ready': {
+    ca: 'Ja el pots recollir',
+    es: 'Ya puedes recogerlo',
+    en: 'Ready to pick up',
+  } as Dict,
+  'redemptions.pickup.picked_up': {
+    ca: 'Recollit',
+    es: 'Recogido',
+    en: 'Picked up',
+  } as Dict,
+  'redemptions.pickup.code_pending': {
+    ca: 'El codi apareixerà quan sigui a la tenda.',
+    es: 'El código aparecerá cuando esté en la tienda.',
+    en: "The code will appear once it's at the shop.",
   } as Dict,
   'redemptions.code': {
     ca: 'Codi de bescanvi',
@@ -2900,6 +2949,11 @@ const D = {
     en: 'Pick a town or group of towns to try the demo app with its content.',
   } as Dict,
   'demo.enter': { ca: 'Entrar', es: 'Entrar', en: 'Enter' } as Dict,
+  'demo.account_warning': {
+    ca: 'Has entrat amb un compte de {poble}. Per provar la demostració, tanca la sessió i entra amb un altre correu.',
+    es: 'Has entrado con una cuenta de {poble}. Para probar la demostración, cierra la sesión y entra con otro correo.',
+    en: 'You signed in with a {poble} account. To try the demo, sign out and sign in with a different email.',
+  } as Dict,
   'demo.empty': {
     ca: 'Ara mateix no hi ha cap població per provar.',
     es: 'Ahora mismo no hay ninguna población para probar.',

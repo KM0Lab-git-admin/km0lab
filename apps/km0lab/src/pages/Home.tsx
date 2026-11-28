@@ -8,6 +8,7 @@ import {
   t,
   usePreviewState,
   getContentPath,
+  useAppStore,
   useFeaturedPromos,
   usePublicRewards,
   useInviteSummary,
@@ -49,6 +50,7 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
   const { summary: invitationSummary } = useInviteSummary()
   const { town: cityName } = useLocationContext()
   const { lang } = useLang()
+  const isShowcase = useAppStore((s) => s.isShowcase)
   const navigate = useNavigate()
   const preview = usePreviewState(false, false, false)
   const contentPath = (path: string) =>
@@ -206,6 +208,7 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
     onRetryContent: reloadContent,
     cityName,
     townArtSrc: territory.loading ? null : territory.homeTown?.artUrl,
+    showcaseBadge: isShowcase,
     hasAlerts: hasUnread,
     onToggleAlerts: openNotifications,
     greeting,

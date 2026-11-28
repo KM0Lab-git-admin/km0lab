@@ -1,8 +1,3 @@
-import type {
-  AccessError,
-  AccessProvider,
-  AccountAccessTarget,
-} from '@km0lab/app'
 import {
   useAccessDoors,
   useAccessConsent,
@@ -17,6 +12,11 @@ import { Button, Input, Label } from '@km0lab/ui'
 import { Lock, Loader2 } from 'lucide-react'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import type {
+  AccessError,
+  AccessProvider,
+  AccountAccessTarget,
+} from '@km0lab/app'
 
 import AccessConsent from '@/components/AccessConsent'
 import AccessProviderDoors from '@/components/AccessProviderDoors'

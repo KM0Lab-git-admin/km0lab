@@ -44,6 +44,7 @@ export * from './use-update-required'
 export * from './use-territory'
 export * from './use-town-choices'
 export * from './use-pickup-shops'
+export * from './use-town-choice-access'
 export * from './use-scope-content'
 export * from './use-access-consent'
 // La casilla avisa aquí para cargar las redes. El hook del porte no tiene

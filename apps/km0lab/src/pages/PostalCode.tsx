@@ -8,6 +8,7 @@ import {
   updateProfile,
   useAppStore,
   useTerritoryFor,
+  useTownChoiceAccess,
   useTownChoices,
   type TownChoice,
 } from '@km0lab/app'
@@ -57,6 +58,7 @@ const PostalCode = () => {
   const [leaveBusy, setLeaveBusy] = useState(false)
   // Se pide al abrir la pantalla: al teclear el código la lista ya está.
   const townChoices = useTownChoices()
+  const choiceAccess = useTownChoiceAccess()
 
   const isNumeric = /^\d*$/.test(value)
   const isChoiceCode = value === DEMO_POSTAL_CODE
@@ -136,6 +138,7 @@ const PostalCode = () => {
    * no la deja cruzar, y aquí se dice antes de enseñarle una demo vacía.
    */
   const handleChoose = () => {
+    if (choiceAccess.blocked) return
     if (!selectedChoice) return
     const account = accountLocation()
     if (account && !isDemoPostalCode(account.postalCode)) {
@@ -402,7 +405,7 @@ const PostalCode = () => {
           <Button
             type="button"
             variant="bubblePrimary"
-            disabled={!selectedChoice}
+            disabled={choiceAccess.blocked || !selectedChoice}
             onClick={handleChoose}
             className="w-full"
           >
@@ -413,16 +416,58 @@ const PostalCode = () => {
         <p className="mb-4 font-body text-sm text-km0-blue-700">
           {t('demo.help', lang)}
         </p>
-        <TownChoiceList
-          choices={townChoices.choices}
-          loading={townChoices.loading}
-          error={townChoices.error}
-          selectedId={selectedChoice?.id ?? null}
-          onSelect={setSelectedChoice}
-          onRetry={townChoices.reload}
-          onBack={() => setChoiceOpen(false)}
-          lang={lang}
-        />
+        {choiceAccess.blocked && (
+          <div
+            role="alert"
+            className="mb-4 flex flex-col items-start gap-3 rounded-lg border border-km0-yellow-500 bg-km0-yellow-100 p-3 text-km0-blue-800"
+          >
+            <p className="font-body text-sm leading-relaxed">
+              {t('demo.account_warning', lang).replace(
+                '{poble}',
+                choiceAccess.accountTown ?? ''
+              )}
+            </p>
+            {choiceAccess.error && (
+              <p className="font-body text-sm text-destructive">
+                {t('profile.logout_all.error', lang)}
+              </p>
+            )}
+            <Button
+              type="button"
+              variant="bubbleSurface"
+              disabled={choiceAccess.loading}
+              onClick={() => {
+                void choiceAccess.signOut()
+              }}
+              className="max-w-full"
+            >
+              {choiceAccess.loading && (
+                <Loader2 aria-hidden size={16} className="animate-spin" />
+              )}
+              {t('profile.logout', lang)}
+            </Button>
+          </div>
+        )}
+        <fieldset
+          disabled={choiceAccess.blocked}
+          aria-disabled={choiceAccess.blocked}
+          className={
+            choiceAccess.blocked
+              ? 'min-w-0 pointer-events-none opacity-40'
+              : 'min-w-0'
+          }
+        >
+          <TownChoiceList
+            choices={townChoices.choices}
+            loading={townChoices.loading}
+            error={townChoices.error}
+            selectedId={selectedChoice?.id ?? null}
+            onSelect={setSelectedChoice}
+            onRetry={townChoices.reload}
+            onBack={() => setChoiceOpen(false)}
+            lang={lang}
+          />
+        </fieldset>
       </BubbleSheet>
       <LeaveDemoSheet
         open={leaving !== null}

@@ -9,6 +9,8 @@ import {
   getFriendProgress,
   type FriendProgress,
   useInviteSummary,
+  PointAction,
+  PointActionIcon,
 } from '@km0lab/app'
 import { Button } from '@km0lab/ui'
 import { motion } from 'framer-motion'
@@ -24,7 +26,6 @@ import {
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import type { PointAction, PointActionIcon } from '@km0lab/app'
 
 import BottomTabs from '@/components/AccountBottomTabs'
 import FilterChip from '@/components/FilterChip'

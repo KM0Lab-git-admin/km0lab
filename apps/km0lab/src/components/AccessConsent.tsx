@@ -25,7 +25,8 @@ const AccessConsent = ({
 }: AccessConsentProps) => {
   const id = useId()
   const errorId = useId()
-  const [before, after = ''] = t('access.terms.checkbox', lang).split('{terms}')
+  const [before, rest = ''] = t('access.terms.checkbox', lang).split('{terms}')
+  const [middle, after = ''] = rest.split('{privacy}')
   return (
     <div
       className={cn(
@@ -54,19 +55,16 @@ const AccessConsent = ({
           >
             {t('access.terms.link', lang)}
           </LegalLink>
+          {middle}
+          <LegalLink
+            to={privacyHref}
+            className="font-bold underline underline-offset-2"
+          >
+            {t('access.terms.privacy_link', lang)}
+          </LegalLink>
           {after}
         </label>
       </div>
-      <p className="font-body text-[11px] leading-snug text-muted-foreground">
-        {t('access.terms.small', lang)}
-        <LegalLink
-          to={privacyHref}
-          className="font-bold underline underline-offset-2"
-        >
-          {t('access.terms.privacy_link', lang)}
-        </LegalLink>
-        {t('access.terms.privacy_after', lang)}
-      </p>
       {error && (
         <p
           id={errorId}

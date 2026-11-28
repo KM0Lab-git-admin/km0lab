@@ -7,13 +7,8 @@ import type { Lang } from '../utils/i18nProd'
  * A diferencia de `Reward` (catálogo), esta entidad representa una instancia
  * concreta de canje: código, fecha, comercio y estado de la entrega/validación.
  */
-export type RedemptionStatus =
-  | 'pending' // Back-office aún no confirma el lliurament
-  | 'ready' // Llest per recollir / validar al comerç
-  | 'redeemed' // Ja validat o consumit
-  | 'expired' // Codi no utilitzat dins del termini
+export type RedemptionStatus = 'pending' | 'ready' | 'redeemed' | 'expired'
 
-/** Dónde va un premio físico: de camino, en el comercio o ya recogido. */
 export type PickupStatus = 'en_route' | 'ready_for_pickup' | 'picked_up'
 
 export interface PickupShop {
@@ -47,10 +42,9 @@ export interface Redemption {
   code: string | null
   /** Nom del comerç o punt de recollida. */
   shopName?: string
-  /** Comercio donde se recoge un premio físico. */
-  pickupShop?: PickupShop
-  /** En camino, listo o ya recogido. */
+  /** Estado y comercio de recogida; solo los premios físicos los tienen. */
   pickupStatus?: PickupStatus
+  pickupShop?: PickupShop
   /** Data en què l'usuari va sol·licitar el bescanvi. */
   redeemedAt: string
   /** Data límit per utilitzar el codi (null = sense caducitat). */
@@ -61,4 +55,15 @@ export interface Redemption {
 
 export function isPendingRedemption(redemption: Redemption): boolean {
   return redemption.status === 'pending' || redemption.status === 'ready'
+}
+
+export function isPhysicalRedemption(redemption: Redemption): boolean {
+  return redemption.rewardCategory !== 'balance'
+}
+
+export function canShowRedemptionCode(redemption: Redemption): boolean {
+  if (!redemption.code) return false
+  return isPhysicalRedemption(redemption)
+    ? redemption.pickupStatus === 'ready_for_pickup'
+    : isPendingRedemption(redemption)
 }

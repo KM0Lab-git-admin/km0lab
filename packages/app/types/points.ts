@@ -39,8 +39,6 @@ export interface PointsTransaction {
   conceptKey: TKey
   /** Establecimiento o acción concreta. */
   place?: string
-  /** Comercio del escaneo, cuando el historial trae su id. */
-  shopId?: string
   /** ISO 8601. */
   date: string
   /** Positivos → ganados, negativos → gastados. */

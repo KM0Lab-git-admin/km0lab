@@ -1,4 +1,3 @@
-import type { Town } from '@km0lab/app'
 import {
   useNotificationsPanel,
   useDragScroll,
@@ -39,6 +38,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import type { Town } from '@km0lab/app'
 
 import CategoryFilterMenu, {
   type CategoryFilterOption,

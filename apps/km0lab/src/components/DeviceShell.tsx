@@ -1,6 +1,7 @@
-import { t, useAppStore } from '@km0lab/app'
+import { rendersShowcaseBadgeInHeader, t, useAppStore } from '@km0lab/app'
 
 import type { ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
 
 import { useLang } from '@/contexts/LangContext'
 
@@ -25,11 +26,13 @@ interface DeviceShellProps {
 
 const DeviceShell = ({ children }: DeviceShellProps) => {
   const { lang } = useLang()
+  const { pathname } = useLocation()
   const isShowcase = useAppStore((s) => s.isShowcase)
+  const showFrameBadge = isShowcase && !rendersShowcaseBadgeInHeader(pathname)
   return (
     <div className="device-shell safe-area-inset">
       <div className="device-frame">
-        {isShowcase && (
+        {showFrameBadge && (
           <span className="pointer-events-none absolute left-1/2 top-1 z-30 -translate-x-1/2 rounded-full bg-muted/90 px-2 py-0.5 font-ui text-[10px] font-semibold leading-none text-muted-foreground">
             {t('demo.badge', lang)}
           </span>

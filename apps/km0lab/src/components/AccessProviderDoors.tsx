@@ -58,9 +58,6 @@ const AccessProviderDoors = ({
         ))}
       </div>
       {notice && <SocialNotice notice={notice} />}
-      <p className="font-body text-[11px] leading-snug text-muted-foreground">
-        {t('access.social.data', lang)}
-      </p>
     </>
   )
 export default AccessProviderDoors

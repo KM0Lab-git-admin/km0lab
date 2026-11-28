@@ -16,15 +16,15 @@ import EarnPointsCard from '@/components/EarnPointsCard'
 import EventHeroCarousel from '@/components/EventHeroCarousel'
 import HomeHero from '@/components/HomeHero'
 import HomeModules, { type HomeModule } from '@/components/HomeModules'
-import InviteHomeCard from '@/components/InviteHomeCard'
-import JoinCard from '@/components/JoinCard'
-import MerchantPromosPreview from '@/components/MerchantPromosPreview'
-import NoticiaCard from '@/components/NoticiaCard'
 import PointsCard from '@/components/PointsCard'
-import RewardsPreview from '@/components/RewardsPreview'
 import ScreenStatus from '@/components/ScreenStatus'
+import JoinCard from '@/components/JoinCard'
+import RewardsPreview from '@/components/RewardsPreview'
+import MerchantPromosPreview from '@/components/MerchantPromosPreview'
+import InviteHomeCard from '@/components/InviteHomeCard'
 import SectionHeader from '@/components/SectionHeader'
 import { useLang } from '@/contexts/LangContext'
+import NoticiaCard from '@/components/NoticiaCard'
 
 export interface HomeContentProps {
   contentState?: ScreenState
@@ -76,6 +76,8 @@ export interface HomeContentProps {
   onOpenPointsHistory?: () => void
   /** Present only when the scope groups several towns. */
   scope?: HomeScopeProps
+  /** Showcase mark shown above the town name in Home's header. */
+  showcaseBadge?: boolean
 }
 
 export interface HomeScopeProps {
@@ -98,6 +100,7 @@ const HomeContent = ({
   onRetryContent = () => {},
   cityName,
   townArtSrc,
+  showcaseBadge = false,
   hasAlerts,
   onToggleAlerts,
   points,
@@ -148,6 +151,7 @@ const HomeContent = ({
         onToggleAlerts={onToggleAlerts}
         showGreeting={false}
         onChangeTown={scope?.onChangeTown}
+        showcaseBadge={showcaseBadge}
       />
 
       <div

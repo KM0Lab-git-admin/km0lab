@@ -7,6 +7,8 @@ import {
   type TKey,
   getFriendProgress,
   useInvitations,
+  InvitationRecord,
+  InvitationStatus,
 } from '@km0lab/app'
 import { Button } from '@km0lab/ui'
 import {
@@ -25,7 +27,6 @@ import { useMemo, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
 import type { HomeTab } from '@/components/BottomTabs'
-import type { InvitationRecord, InvitationStatus } from '@km0lab/app'
 
 import BottomTabs from '@/components/AccountBottomTabs'
 import ScreenHeader from '@/components/ScreenHeader'

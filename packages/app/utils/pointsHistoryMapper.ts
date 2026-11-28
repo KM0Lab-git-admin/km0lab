@@ -48,17 +48,11 @@ export function toPointsTransaction(
       item.title?.trim() ||
       undefined
 
-  const shopId =
-    item.type === 'scan' || item.type === 'first_scan'
-      ? item.shop_id?.trim() || undefined
-      : undefined
-
   return {
     id: item.id,
     type,
     conceptKey: TYPE_TO_CONCEPT[type],
     place,
-    shopId,
     date: item.created_at,
     points: item.points,
   }

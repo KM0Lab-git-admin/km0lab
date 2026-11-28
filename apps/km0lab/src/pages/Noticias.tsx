@@ -1,4 +1,3 @@
-import type { Town, ScopedItem } from '@km0lab/app'
 import {
   useNotificationsPanel,
   useLocationContext,
@@ -19,6 +18,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { useMemo, useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import type { Town, ScopedItem } from '@km0lab/app'
 
 import FilterChip from '@/components/FilterChip'
 import NoticiaCard, { formatNewsDate } from '@/components/NoticiaCard'

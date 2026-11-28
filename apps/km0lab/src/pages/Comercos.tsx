@@ -1,3 +1,4 @@
+import type { Town, ComercAdherit, CategoriaAdherit } from '@km0lab/app'
 import {
   useNotificationsPanel,
   useLocationContext,
@@ -11,9 +12,6 @@ import {
   tf,
   type Lang,
   useShops,
-  Town,
-  ComercAdherit,
-  CategoriaAdherit,
 } from '@km0lab/app'
 import { Button } from '@km0lab/ui'
 import { motion, AnimatePresence } from 'framer-motion'
