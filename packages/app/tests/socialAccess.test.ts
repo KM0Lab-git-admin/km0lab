@@ -156,7 +156,7 @@ describe('entrar con una red', () => {
       'PATCH /users/me': { json: apiUser() },
     })
     expect((await verifyOtp('pere@example.com', '123456')).error).toBeNull()
-    expect(calls[0].body).toMatchObject({ link_token: 'lt-1' })
+    expect(calls[0]?.body).toMatchObject({ link_token: 'lt-1' })
     expect(pendingLinkToken()).toBeNull()
   })
 
