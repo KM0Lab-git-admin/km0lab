@@ -12,28 +12,43 @@ Relacionados: `docs/VERSIONES.md` (numeración y compatibilidad) y
 ## Qué es la app nativa
 
 La misma app web, metida dentro de una cáscara nativa que aporta la cámara,
-los permisos y el icono. **Lleva dentro una copia de la web del día en que
-se compiló**: no se actualiza cuando se publica en UAT. Hasta la siguiente
-publicación, quien la tenga instalada ve la web de ese día.
+los permisos y el icono. **Es solo de producción y se compila solo desde
+`main`**, después de publicar. UAT se prueba en la web, sin app instalada.
+**Lleva dentro una copia de la web del día en que se compiló**: no se
+actualiza cuando se publica la web. Hasta la siguiente publicación, quien
+la tenga instalada ve la web de ese día.
 
 Por eso existen la versión mínima admitida y la comprobación nocturna de
 compatibilidad (`docs/VERSIONES.md`).
 
 ## Publicación mensual: los pasos
 
-| #   | Paso                                                               | Dónde                   |
-| --- | ------------------------------------------------------------------ | ----------------------- |
-| 1   | UAT en verde: el último «Recorridos» de `develop` ha pasado        | GitHub, pestaña Actions |
-| 2   | Lista manual de móvil                                              | `docs/TESTING.md`       |
-| 3   | Poner nombre a la versión: `pnpm release 1.2.0 --apply --push`     | Tu ordenador            |
-| 4   | Compilar y firmar: `apps\km0lab\scripts\release-android.ps1`       | Tu ordenador            |
-| 5   | Instalar el APK en un móvil real y probarlo (abajo)                | Móvil                   |
-| 6   | Subir el AAB a Google Play                                         | Consola de Google Play  |
-| 7   | Cuando esa versión esté repartida, valorar subir `MIN_APP_VERSION` | Railway                 |
+| #   | Paso                                                               | Dónde                     |
+| --- | ------------------------------------------------------------------ | ------------------------- |
+| 1   | Producción publicada y comprobada                                  | `app.km0lab.com` y la API |
+| 2   | Lista manual de móvil                                              | `docs/TESTING.md`         |
+| 3   | Poner nombre a la versión: `pnpm release 1.2.0 --apply --push`     | Tu ordenador              |
+| 4   | Compilar y firmar: `apps\km0lab\scripts\release-android.ps1`       | Tu ordenador              |
+| 5   | Instalar el APK en un móvil real y probarlo (abajo)                | Móvil                     |
+| 6   | Subir el AAB a Google Play                                         | Consola de Google Play    |
+| 7   | Cuando esa versión esté repartida, valorar subir `MIN_APP_VERSION` | Railway                   |
 
 El paso 3 escribe la versión y el número interno de Android. El guion del
 paso 4 avisa si lo que se va a compilar no coincide con la versión del
-producto.
+producto, e imprime la API con la que va a hablar. Se niega si la rama no
+es `main`, si hay cambios sin guardar o si `main` local no coincide con
+`origin/main`.
+
+## Al pasar `develop` a `main`
+
+1. Fusión de `develop` a `main` en cada repo (lo decide Albert).
+2. Producción desplegada y comprobada (salud de la API, entrar en `app.km0lab.com`).
+3. En el ordenador, en `km0lab`: `git checkout main`, `git pull`, y
+   `pnpm release <versión> --apply --push` si toca versión nueva
+   (`docs/VERSIONES.md`).
+4. `apps\km0lab\scripts\release-android.ps1` (se niega si no está en `main` limpio).
+5. Instalar el APK en un móvil real y probar la lista del paso 5 contra producción.
+6. Subir el `.aab` a Google Play a mano.
 
 ### Paso 4, en detalle
 
@@ -108,26 +123,30 @@ Sin ese fichero las compilaciones no se firman (sirve para depurar).
 
 ## Datos del proyecto
 
-| Dato                    | Valor                                                |
-| ----------------------- | ---------------------------------------------------- |
-| Identificador           | `com.km0lab.app`                                     |
-| Android mínimo          | 8.0 (`minSdkVersion 26`), por el escáner             |
-| Android objetivo        | `targetSdkVersion 36`                                |
-| Permisos                | `INTERNET` y `CAMERA`                                |
-| API a la que habla      | La de `apps/km0lab/env/.env.production` (hoy, UAT)   |
-| Enlaces que abre la app | Solo `https://app.uat.km0lab.com/i/…` (invitaciones) |
+| Dato                    | Valor                                                      |
+| ----------------------- | ---------------------------------------------------------- |
+| Identificador           | `com.km0lab.app`                                           |
+| Android mínimo          | 8.0 (`minSdkVersion 26`), por el escáner                   |
+| Android objetivo        | `targetSdkVersion 36`                                      |
+| Permisos                | `INTERNET` y `CAMERA`                                      |
+| API a la que habla      | Producción: `https://api.km0lab.com`                       |
+| Enlaces que abre la app | `https://app.km0lab.com/i` y `https://app.km0lab.com/scan` |
 
 ## Pendiente conocido
 
 Detalle en `Auditoria/2026-11-20-apps-nativas/AUDITORIA.md` (carpeta de
 trabajo, fuera de este repositorio).
 
-- **Los enlaces no abren la app.** `public/.well-known/assetlinks.json`
-  tiene un texto de relleno en lugar de la huella real de la firma, y el
-  manifiesto no declara los enlaces de escaneo (`/scan`).
+- **Los enlaces aún no abren la app.** El manifiesto ya declara
+  `app.km0lab.com` con `/i` y `/scan`, pero
+  `public/.well-known/assetlinks.json` sigue con el texto de relleno
+  `REPLACE_WITH_PLAY_APP_SIGNING_SHA256`. Falta la huella SHA-256 de la
+  firma de Google Play (la saca Albert; no es secreta).
 - **El enlace de tienda es de «pruebas internas»**, que admite 100 personas.
-- **Un solo entorno**: el dominio de UAT está escrito en el manifiesto. Con
-  producción hará falta separar.
+  No se ha cambiado: en Vercel (UAT) esas variables no están y el fichero
+  sigue siendo su valor.
+- **La app es solo de producción** y se compila desde `main`. UAT se prueba
+  en la web.
 - **Las apps anteriores a la 1.1.0 no envían su versión**: no se les puede
   pedir que actualicen desde el servidor.
 

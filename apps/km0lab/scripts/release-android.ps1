@@ -29,7 +29,42 @@ param(
 $ErrorActionPreference = "Stop"
 
 $appDir     = Split-Path -Parent $PSScriptRoot          # apps/km0lab
+$repoRoot   = Split-Path -Parent (Split-Path -Parent $appDir)
 $androidDir = Join-Path $appDir "android"
+
+# La app del telefono es solo de produccion y solo se compila desde main,
+# con el arbol limpio y al dia con origin/main.
+Push-Location $repoRoot
+try {
+  $branch = (git rev-parse --abbrev-ref HEAD 2>$null)
+  if (-not $branch) { throw "No se pudo leer la rama de git." }
+  $branch = $branch.Trim()
+  $dirty = git status --porcelain
+  $localMain = (git rev-parse main 2>$null)
+  $originMain = (git rev-parse origin/main 2>$null)
+  $reasons = @()
+  if ($branch -ne "main") {
+    $reasons += "La rama es '$branch'. La app solo se compila desde main, despues de publicar en produccion."
+  }
+  if ($dirty) {
+    $reasons += "Hay cambios sin guardar. La app solo se compila con el arbol limpio."
+  }
+  if (-not $localMain -or -not $originMain -or ($localMain.Trim() -ne $originMain.Trim())) {
+    $reasons += "main local no coincide con origin/main. Actualiza main antes de compilar."
+  }
+  if ($reasons.Count -gt 0) {
+    Write-Host "No se compila la app." -ForegroundColor Red
+    foreach ($reason in $reasons) { Write-Host "  - $reason" -ForegroundColor Red }
+    exit 1
+  }
+} finally {
+  Pop-Location
+}
+
+$envFile = Join-Path $appDir "env\.env.production"
+$apiLine = Select-String -Path $envFile -Pattern '^VITE_KM0LAB_API_URL=(.+)$' | Select-Object -First 1
+$apiUrl = if ($apiLine) { $apiLine.Matches.Groups[1].Value.Trim() } else { "(no encontrada en env/.env.production)" }
+Write-Host "La app hablara con $apiUrl" -ForegroundColor Cyan
 $gradleFile = Join-Path $androidDir "app\build.gradle"
 $aabPath    = Join-Path $androidDir "app\build\outputs\bundle\release\app-release.aab"
 $apkPath    = Join-Path $androidDir "app\build\outputs\apk\release\app-release.apk"

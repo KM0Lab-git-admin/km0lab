@@ -109,6 +109,8 @@ repo que despliega, con el OK previo en UAT.
 | App UAT (`app.uat.km0lab.com`) | `https://api.uat.km0lab.com`         | `https://eventquery.uat.km0lab.com` |
 | App prod (`app.km0lab.com`)    | `https://api.km0lab.com`             | `https://eventquery.km0lab.com`     |
 
+La app de Android se compila solo desde `main` y habla solo con producción (`api.km0lab.com`, enlaces de `app.km0lab.com`). UAT se prueba en la web. Ver `docs/ANDROID-RELEASE.md`.
+
 **Plan B (acordado):** UAT tiene su propio host de events-query
 (`eventquery.uat…`), no reutiliza el de prod como destino fijo de la app
 UAT.
