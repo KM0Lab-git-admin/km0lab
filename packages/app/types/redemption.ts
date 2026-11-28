@@ -13,6 +13,21 @@ export type RedemptionStatus =
   | 'redeemed' // Ja validat o consumit
   | 'expired' // Codi no utilitzat dins del termini
 
+/** Dónde va un premio físico: de camino, en el comercio o ya recogido. */
+export type PickupStatus = 'en_route' | 'ready_for_pickup' | 'picked_up'
+
+export interface PickupShop {
+  id: string
+  name: string
+  address: string
+  imageUrl?: string
+  imageBackground?: string
+}
+
+export interface PickupShopOption extends PickupShop {
+  hasScanned: boolean
+}
+
 export interface Redemption {
   translations?: Partial<Record<Lang, { title: string; description: string }>>
   id: string
@@ -32,6 +47,10 @@ export interface Redemption {
   code: string | null
   /** Nom del comerç o punt de recollida. */
   shopName?: string
+  /** Comercio donde se recoge un premio físico. */
+  pickupShop?: PickupShop
+  /** En camino, listo o ya recogido. */
+  pickupStatus?: PickupStatus
   /** Data en què l'usuari va sol·licitar el bescanvi. */
   redeemedAt: string
   /** Data límit per utilitzar el codi (null = sense caducitat). */

@@ -6,7 +6,20 @@ import type {
   RewardOut,
   ShopOut,
 } from '../services/km0labClient'
-import type { Redemption, RedemptionStatus } from '../types/redemption'
+import type {
+  PickupShop,
+  PickupStatus,
+  Redemption,
+  RedemptionStatus,
+} from '../types/redemption'
+
+const API_STATUS_TO_PICKUP: Record<string, PickupStatus> = {
+  requested: 'en_route',
+  pending_preparation: 'en_route',
+  prepared: 'en_route',
+  pending_pickup: 'ready_for_pickup',
+  delivered: 'picked_up',
+}
 
 const API_STATUS_TO_UI: Record<string, RedemptionStatus> = {
   requested: 'pending',
@@ -22,6 +35,22 @@ const API_STATUS_TO_UI: Record<string, RedemptionStatus> = {
 /** Mapea status del ledger API a RedemptionStatus de UI. */
 export function toRedemptionStatus(apiStatus: string): RedemptionStatus {
   return API_STATUS_TO_UI[apiStatus] ?? 'pending'
+}
+
+export function toPickupStatus(apiStatus: string): PickupStatus | undefined {
+  return API_STATUS_TO_PICKUP[apiStatus]
+}
+
+export function toPickupShop(
+  out: Pick<RedemptionOut, 'shop_id' | 'shop_name' | 'shop_address'>,
+  shop?: Pick<ShopOut, 'name' | 'address'>
+): PickupShop | undefined {
+  if (!out.shop_id) return undefined
+  return {
+    id: out.shop_id,
+    name: out.shop_name?.trim() || shop?.name?.trim() || '',
+    address: out.shop_address?.trim() || shop?.address?.trim() || '',
+  }
 }
 
 /**
@@ -49,7 +78,9 @@ export function toRedemption(
     valueLabel: amount || mapped?.valueLabel || '',
     status,
     code: out.code?.trim() || null,
-    shopName: shop?.name?.trim() || undefined,
+    shopName: out.shop_name?.trim() || shop?.name?.trim() || undefined,
+    pickupShop: toPickupShop(out, shop),
+    pickupStatus: toPickupStatus(out.status),
     redeemedAt: out.requested_at,
     completedAt: out.used_at || out.delivered_at || undefined,
     imageUrl: mapped?.imageUrl ?? null,
