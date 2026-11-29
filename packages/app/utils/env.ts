@@ -24,6 +24,7 @@ const envSchema = z.object({
     emptyToUndefined,
     z.string().url().optional()
   ),
+  VITE_DEMO_VIDEO_URL: z.preprocess(emptyToUndefined, z.string().optional()),
 })
 
 const parsed = envSchema.parse({
@@ -33,6 +34,7 @@ const parsed = envSchema.parse({
   VITE_PUBLIC_APP_URL: import.meta.env.VITE_PUBLIC_APP_URL,
   VITE_ANDROID_STORE_URL: import.meta.env.VITE_ANDROID_STORE_URL,
   VITE_IOS_STORE_URL: import.meta.env.VITE_IOS_STORE_URL,
+  VITE_DEMO_VIDEO_URL: import.meta.env.VITE_DEMO_VIDEO_URL,
 })
 
 const stripTrailingSlash = (url: string): string => url.replace(/\/+$/, '')
@@ -46,6 +48,7 @@ export const env = {
   iosStoreUrl: parsed.VITE_IOS_STORE_URL
     ? stripTrailingSlash(parsed.VITE_IOS_STORE_URL)
     : undefined,
+  demoVideoUrl: parsed.VITE_DEMO_VIDEO_URL || '/demo/demo.mp4',
 } as const
 
 /** Preview de diseño: solo hostname local, nunca UAT/producción. */

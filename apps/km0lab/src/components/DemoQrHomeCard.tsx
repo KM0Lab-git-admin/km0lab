@@ -7,6 +7,7 @@ interface DemoQrHomeCardProps {
   total: number
   lang: Lang
   onOpen: () => void
+  caption?: string
 }
 
 const DemoQrHomeCard = ({
@@ -14,6 +15,7 @@ const DemoQrHomeCard = ({
   total,
   lang,
   onOpen,
+  caption,
 }: DemoQrHomeCardProps) => (
   <Button
     type="button"
@@ -25,9 +27,16 @@ const DemoQrHomeCard = ({
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-km0-yellow-500 text-km0-blue-900">
         <QrCode aria-hidden className="!h-5 !w-5" />
       </span>
-      <span className="min-w-0 whitespace-normal font-ui text-sm font-extrabold">
-        {t('demo.qr.title', lang)} ·{' '}
-        {tf('demo.qr.progress', lang, { count: scanned, total })}
+      <span className="min-w-0 whitespace-normal">
+        <span className="block font-ui text-sm font-extrabold">
+          {t('demo.qr.title', lang)} ·{' '}
+          {tf('demo.qr.progress', lang, { count: scanned, total })}
+        </span>
+        {caption && (
+          <span className="block font-body text-xs font-normal text-muted-foreground">
+            {caption}
+          </span>
+        )}
       </span>
     </span>
     <ChevronRight aria-hidden className="!h-5 !w-5 shrink-0" />

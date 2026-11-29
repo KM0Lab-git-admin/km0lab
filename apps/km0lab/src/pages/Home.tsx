@@ -16,7 +16,8 @@ import {
   useTerritory,
   useScopeNews,
   useDemoQrShops,
-  useDemoVideo,
+  tf,
+  type TKey,
 } from '@km0lab/app'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -24,7 +25,6 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import type { HomeScopeProps } from '@/components/HomeContent'
 
 import DemoQrHomeCard from '@/components/DemoQrHomeCard'
-import DemoVideoSheet from '@/components/DemoVideoSheet'
 import HomeContent from '@/components/HomeContent'
 import { type HomeModule, type HomeModuleId } from '@/components/HomeModules'
 import NotificationsOverlay from '@/components/NotificationsOverlay'
@@ -32,6 +32,14 @@ import PointsRewardOverlay from '@/components/PointsRewardOverlay'
 import TownPickerSheet from '@/components/TownPickerSheet'
 import { useLang } from '@/contexts/LangContext'
 import { INITIAL_MODULES, type HomeModuleSeed } from '@/data/homeModules'
+
+const DEMO_NEXT: Record<string, TKey> = {
+  register: 'demo.step.register',
+  scan: 'demo.step.scan',
+  share_friend: 'demo.step.friend',
+  share_shop: 'demo.step.shop',
+  survey: 'demo.step.survey',
+}
 
 type HomeProps = {
   /** Forzar estado para previews (`/home-registered`, `/home-no-registrado`). */
@@ -57,7 +65,6 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
   const isShowcase = useAppStore((s) => s.isShowcase)
   const navigate = useNavigate()
   const demoQr = useDemoQrShops()
-  const demoVideo = useDemoVideo(isShowcase)
   const preview = usePreviewState(false, false, false)
   const contentPath = (path: string) =>
     getContentPath(path, preview.isSample ? 'sample' : 'live')
@@ -221,6 +228,13 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
           scanned={demoQr.data.scannedCount}
           total={demoQr.data.total}
           lang={lang}
+          caption={
+            demoQr.nextStep
+              ? tf('demo.complete.now', lang, {
+                  step: t(DEMO_NEXT[demoQr.nextStep], lang),
+                })
+              : undefined
+          }
           onOpen={() => navigate('/demo-qr')}
         />
       ) : null,
@@ -285,13 +299,6 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
               container={sheetContainer}
             />
           )}
-          <DemoVideoSheet
-            open={isShowcase && demoVideo.open}
-            lang={lang}
-            container={sheetContainer}
-            onStart={demoVideo.close}
-            onSkip={demoVideo.close}
-          />
           <NotificationsOverlay
             open={notifOpen}
             items={notifications}

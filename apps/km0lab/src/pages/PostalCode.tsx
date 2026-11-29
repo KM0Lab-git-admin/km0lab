@@ -157,7 +157,7 @@ const PostalCode = () => {
     setShowcase(selectedChoice, home?.id ?? null)
     setLocation(DEMO_POSTAL_CODE, DEMO_TOWN_NAME)
     setChoiceOpen(false)
-    navigate('/home')
+    navigate('/demo-video')
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

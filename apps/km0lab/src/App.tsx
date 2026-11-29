@@ -18,6 +18,7 @@ import DeviceShell from '@/components/DeviceShell'
 import RequireAuth from '@/components/RequireAuth'
 import RequireSetup from '@/components/RequireSetup'
 import ResumePendingScan from '@/components/ResumePendingScan'
+import ReturnToDemo from '@/components/ReturnToDemo'
 import TermsGate from '@/components/TermsGate'
 import TopLoadingBar from '@/components/TopLoadingBar'
 import UpdateRequired from '@/components/UpdateRequired'
@@ -48,6 +49,10 @@ const PremisCanjats = lazy(() => import('./pages/PremisCanjats'))
 const Comercos = lazy(() => import('./pages/Comercos'))
 const ComercDetall = lazy(() => import('./pages/ComercDetall'))
 const DemoQr = lazy(() => import('./pages/DemoQr'))
+const DemoVideo = lazy(() => import('./pages/DemoVideo'))
+const DemoSurvey = lazy(() => import('./pages/DemoSurvey'))
+const DemoQrs = lazy(() => import('./pages/DemoQrs'))
+const DemoDone = lazy(() => import('./pages/DemoDone'))
 const Scanner = lazy(() => import('./pages/Scanner'))
 const ScannerSuccess = lazy(() => import('./pages/ScannerSuccess'))
 const ScanDeepLink = lazy(() => import('./pages/ScanDeepLink'))
@@ -259,6 +264,44 @@ function AppRoutes() {
           }
         />
         <Route
+          path="/demo-video"
+          element={
+            <RequireSetup need="location">
+              <DeviceShell>
+                <DemoVideo />
+              </DeviceShell>
+            </RequireSetup>
+          }
+        />
+        <Route
+          path="/demo-survey"
+          element={
+            <RequireSetup need="location">
+              <DeviceShell>
+                <DemoSurvey />
+              </DeviceShell>
+            </RequireSetup>
+          }
+        />
+        <Route
+          path="/demo-done"
+          element={
+            <RequireSetup need="location">
+              <DeviceShell>
+                <DemoDone />
+              </DeviceShell>
+            </RequireSetup>
+          }
+        />
+        <Route
+          path="/demo/qrs"
+          element={
+            <DeviceShell>
+              <DemoQrs />
+            </DeviceShell>
+          }
+        />
+        <Route
           path="/scanner"
           element={
             <RequireSetup need="location">
@@ -273,7 +316,9 @@ function AppRoutes() {
           element={
             <RequireSetup need="location">
               <RequireAuth>
-                <ScannerSuccess />
+                <ReturnToDemo>
+                  <ScannerSuccess />
+                </ReturnToDemo>
               </RequireAuth>
             </RequireSetup>
           }

@@ -73,6 +73,14 @@
     "packages/app/utils/postalCodes.ts",
     "packages/app/utils/shareUrl.ts",
     "packages/app/hooks/use-legal-document.ts",
-    "apps/km0lab/src/components/LegalPlatformNotice.tsx"
+    "apps/km0lab/src/components/LegalPlatformNotice.tsx",
+    "apps/km0lab/src/components/ReturnToDemo.tsx",
+    "apps/km0lab/src/pages/DemoDone.tsx",
+    "apps/km0lab/src/pages/DemoQrs.tsx",
+    "apps/km0lab/src/pages/DemoSurvey.tsx",
+    "apps/km0lab/src/pages/DemoVideo.tsx",
+    "packages/app/hooks/use-demo-qr.ts",
+    "packages/app/services/demo.ts",
+    "packages/app/utils/demoSteps.ts"
   ]
 }

@@ -1,176 +1,258 @@
 import {
-  useDemoQrShops,
-  useDemoVideo,
-  useDragScroll,
-  useAuth,
+  getCanonicalWebLink,
+  guestDemoSteps,
+  nextDemoStep,
+  postDemoShare,
   t,
+  tf,
   useAppStore,
+  useAuth,
+  useDemoQrShops,
+  useInviteLink,
+  type TKey,
 } from '@km0lab/app'
 import { Button } from '@km0lab/ui'
+import { Check } from 'lucide-react'
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
-
-import type { DemoQrShop } from '@km0lab/app'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 
 import AccountAccessFlow from '@/components/AccountAccessFlow'
+import BubbleSheet from '@/components/BubbleSheet'
 import DemoQrCodeSheet from '@/components/DemoQrCodeSheet'
-import DemoQrProgress from '@/components/DemoQrProgress'
 import DemoQrShopRow from '@/components/DemoQrShopRow'
-import DemoVideoSheet from '@/components/DemoVideoSheet'
 import ScreenHeader from '@/components/ScreenHeader'
+import ScreenStatus from '@/components/ScreenStatus'
 import { useLang } from '@/contexts/LangContext'
 
+const STEP_LABEL: Record<string, TKey> = {
+  register: 'demo.step.register',
+  scan: 'demo.step.scan',
+  share_friend: 'demo.step.friend',
+  share_shop: 'demo.step.shop',
+  survey: 'demo.step.survey',
+}
+
 const DemoQr = () => {
-  const { lang } = useLang()
   const navigate = useNavigate()
+  const { lang } = useLang()
   const isShowcase = useAppStore((state) => state.isShowcase)
   const { user } = useAuth()
+  const isAuthed = !!user
   const demo = useDemoQrShops()
-  const video = useDemoVideo(false)
-  const isAuthed = !!user && !demo.forceGuest
-  const [container, setContainer] = useState<HTMLDivElement | null>(null)
-  const [qrShop, setQrShop] = useState<DemoQrShop | null>(null)
-  const [scanningId, setScanningId] = useState<string | null>(null)
-  const [scanError, setScanError] = useState(false)
-  const scrollRef = useDragScroll('vertical')
+  const invite = useInviteLink()
+  const [container, setContainer] = useState<HTMLElement | null>(null)
+  const [qrId, setQrId] = useState<string | null>(null)
+  const [bases, setBases] = useState(false)
+  const [sharing, setSharing] = useState(false)
+  const shop = demo.data?.shops.find((item) => item.id === qrId) ?? null
+  const steps = demo.progress?.steps ?? guestDemoSteps()
+  const next = nextDemoStep(steps)
 
   if (!isShowcase) return <Navigate to="/home" replace />
+  if (demo.progress?.completed) return <Navigate to="/demo-done" replace />
 
-  const scan = async (shop: DemoQrShop) => {
-    setScanningId(shop.id)
-    setScanError(false)
+  const share = async (kind: 'friend' | 'shop') => {
+    const link =
+      kind === 'friend'
+        ? invite.link
+        : getCanonicalWebLink('/business-signup', { lang })
+    if (!link) return
+    setSharing(true)
     try {
-      const result = await demo.scan(shop.id)
-      navigate('/scanner/success', { state: result })
-    } catch {
-      setScanError(true)
+      if (navigator.share) {
+        await navigator.share({ url: link })
+      } else {
+        await navigator.clipboard.writeText(link)
+      }
+      await postDemoShare(kind)
+      demo.reload()
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return
     } finally {
-      setScanningId(null)
+      setSharing(false)
     }
   }
 
   return (
-    <div
-      ref={setContainer}
-      className="relative flex h-full w-full flex-col overflow-hidden bg-km0-beige-50"
-    >
-      <ScreenHeader
-        title={t('demo.qr.title', lang)}
-        onBack={() => navigate('/home')}
-        backAriaLabel={t('common.back', lang)}
-      />
-      <AccountAccessFlow isAuthed={isAuthed} container={container}>
-        {(access) => (
-          <div
-            ref={scrollRef}
-            className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-7 pt-4"
-          >
-            {demo.loading && (
-              <div
-                aria-busy
-                data-testid="demo-qr-loading"
-                className="space-y-3"
-              >
-                <div className="h-10 animate-pulse rounded-2xl bg-muted" />
-                {Array.from({ length: 4 }, (_, index) => (
-                  <div
-                    key={index}
-                    className="h-24 animate-pulse rounded-3xl bg-muted"
-                  />
-                ))}
-              </div>
-            )}
-            {!demo.loading && demo.error && (
-              <div
-                role="alert"
-                className="space-y-2 rounded-3xl bg-card p-4 text-center"
-              >
-                <p className="font-body text-sm text-destructive">
-                  {t('demo.qr.error', lang)}
+    <AccountAccessFlow isAuthed={isAuthed} container={container}>
+      {(access) => (
+        <div
+          ref={setContainer}
+          className="flex h-full flex-col bg-km0-beige-50"
+        >
+          <ScreenHeader
+            title={t('demo.qr.title', lang)}
+            subtitle={tf('demo.qr.progress', lang, {
+              count: demo.data?.scannedCount ?? 0,
+              total: 5,
+            })}
+            onBack={() => navigate('/home')}
+            backAriaLabel={t('common.back', lang)}
+          />
+          <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 pb-8">
+            <Button
+              type="button"
+              variant="bubbleLink"
+              onClick={() => setBases(true)}
+              className="self-start px-0"
+            >
+              {t('demo.bases', lang)}
+            </Button>
+            <ScreenStatus
+              state={demo.loading ? 'loading' : demo.error ? 'error' : 'ready'}
+              emptyKey="demo.qr.error"
+              onRetry={demo.reload}
+            />
+            {!demo.loading && !demo.error && (
+              <>
+                <p className="font-body text-xs leading-relaxed text-muted-foreground">
+                  {t('demo.scan.explain', lang)}
                 </p>
-                <Button
-                  type="button"
-                  variant="bubbleLink"
-                  onClick={demo.reload}
-                >
-                  {t('merchants.error.retry', lang)}
-                </Button>
-              </div>
-            )}
-            {!demo.loading && !demo.error && demo.data && (
-              <div className="space-y-4">
-                <DemoQrProgress
-                  scanned={demo.data.scannedCount}
-                  total={demo.data.total}
-                  lang={lang}
-                />
-                {!isAuthed && (
-                  <div
-                    role="status"
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-km0-yellow-500 p-4"
-                  >
-                    <p className="font-ui text-sm font-extrabold text-km0-blue-900">
-                      {t('demo.qr.guest', lang)}
-                    </p>
-                    <Button
-                      type="button"
-                      variant="bubbleSecondary"
-                      className="min-h-11 px-5 text-sm"
-                      onClick={() => access.open('puntos')}
-                    >
-                      {t('demo.qr.create_account', lang)}
-                    </Button>
-                  </div>
-                )}
-                {scanError && (
-                  <p
-                    role="alert"
-                    className="font-body text-xs text-destructive"
-                  >
-                    {t('demo.qr.scan_error', lang)}
-                  </p>
-                )}
-                <ul className="space-y-3">
-                  {demo.data.shops.map((shop) => (
+                <ol className="flex flex-col gap-3">
+                  {steps.map((step) => {
+                    const current = step.id === next
+                    const locked = !isAuthed && step.id !== 'register'
+                    return (
+                      <li key={step.id} className="rounded-3xl bg-card p-3">
+                        <div className="flex items-center gap-2">
+                          {step.done && (
+                            <Check
+                              aria-hidden
+                              className="!h-4 !w-4 text-km0-blue-800"
+                            />
+                          )}
+                          <p className="font-ui text-sm font-extrabold text-km0-blue-800">
+                            {current
+                              ? tf('demo.complete.now', lang, {
+                                  step: t(STEP_LABEL[step.id], lang),
+                                })
+                              : t(STEP_LABEL[step.id], lang)}
+                          </p>
+                        </div>
+                        {locked && (
+                          <p className="mt-1 font-body text-xs text-muted-foreground">
+                            {t('demo.guest_first', lang)}
+                          </p>
+                        )}
+                        {!step.done && step.id === 'register' && !isAuthed && (
+                          <Button
+                            type="button"
+                            variant={
+                              current ? 'bubblePrimary' : 'bubbleSecondary'
+                            }
+                            className="mt-2 min-h-11 w-full"
+                            onClick={() => access.open()}
+                          >
+                            {t('demo.step.register_go', lang)}
+                          </Button>
+                        )}
+                        {!step.done &&
+                          !locked &&
+                          step.id === 'share_friend' && (
+                            <Button
+                              type="button"
+                              variant={
+                                current ? 'bubblePrimary' : 'bubbleSecondary'
+                              }
+                              className="mt-2 min-h-11 w-full"
+                              disabled={sharing || !invite.link}
+                              onClick={() => share('friend')}
+                            >
+                              {t('demo.step.share', lang)}
+                            </Button>
+                          )}
+                        {!step.done && !locked && step.id === 'share_shop' && (
+                          <Button
+                            type="button"
+                            variant={
+                              current ? 'bubblePrimary' : 'bubbleSecondary'
+                            }
+                            className="mt-2 min-h-11 w-full"
+                            disabled={sharing}
+                            onClick={() => share('shop')}
+                          >
+                            {t('demo.step.share', lang)}
+                          </Button>
+                        )}
+                        {!step.done && !locked && step.id === 'survey' && (
+                          <Button
+                            type="button"
+                            variant={
+                              current ? 'bubblePrimary' : 'bubbleSecondary'
+                            }
+                            className="mt-2 min-h-11 w-full"
+                            onClick={() => navigate('/demo-survey')}
+                          >
+                            {t('demo.step.answer', lang)}
+                          </Button>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ol>
+                <ul className="flex flex-col gap-3">
+                  {demo.data?.shops.map((item) => (
                     <DemoQrShopRow
-                      key={shop.id}
-                      shop={shop}
+                      key={item.id}
+                      shop={item}
                       lang={lang}
                       isAuthed={isAuthed}
-                      scanning={scanningId === shop.id}
-                      onScan={() => scan(shop)}
-                      onShowQr={() => setQrShop(shop)}
+                      scanning={false}
+                      meta={tf('demo.scan.count', lang, {
+                        n: item.order,
+                        total: 3,
+                      })}
+                      onScan={() => {
+                        const path = demo.scanPath(item.id)
+                        if (path) navigate(path)
+                      }}
+                      onShowQr={() => setQrId(item.id)}
                     />
                   ))}
                 </ul>
-                <div className="flex justify-center">
-                  <Button
-                    type="button"
-                    variant="bubbleLink"
-                    onClick={video.replay}
-                  >
-                    {t('demo.video.replay', lang)}
-                  </Button>
-                </div>
-              </div>
+                <Button
+                  type="button"
+                  variant="bubbleLink"
+                  onClick={() => navigate('/demo/qrs')}
+                >
+                  {t('demo.qrs.link', lang)}
+                </Button>
+                <Button
+                  type="button"
+                  variant="bubbleLink"
+                  onClick={() => navigate('/demo-video?replay=1')}
+                >
+                  {t('demo.video.replay', lang)}
+                </Button>
+              </>
             )}
           </div>
-        )}
-      </AccountAccessFlow>
-      <DemoQrCodeSheet
-        shop={qrShop}
-        lang={lang}
-        container={container}
-        onClose={() => setQrShop(null)}
-      />
-      <DemoVideoSheet
-        open={video.open}
-        lang={lang}
-        container={container}
-        onStart={video.close}
-        onSkip={video.close}
-      />
-    </div>
+          <DemoQrCodeSheet
+            shop={shop}
+            lang={lang}
+            container={container}
+            onClose={() => setQrId(null)}
+          />
+          <BubbleSheet
+            open={bases}
+            onClose={() => setBases(false)}
+            title={t('demo.bases.title', lang)}
+            lang={lang}
+            container={container}
+          >
+            <p className="whitespace-pre-line font-body text-sm leading-relaxed text-foreground">
+              {t('demo.bases.body', lang)}
+            </p>
+            <Link
+              to="/privacitat"
+              className="mt-3 inline-block font-ui text-sm font-bold text-km0-blue-800 underline"
+            >
+              {t('legal.privacy.title', lang)}
+            </Link>
+          </BubbleSheet>
+        </div>
+      )}
+    </AccountAccessFlow>
   )
 }
 

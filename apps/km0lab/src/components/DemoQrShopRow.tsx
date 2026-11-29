@@ -7,6 +7,7 @@ interface DemoQrShopRowProps {
   lang: Lang
   isAuthed: boolean
   scanning: boolean
+  meta?: string
   onScan: () => void
   onShowQr: () => void
 }
@@ -16,6 +17,7 @@ const DemoQrShopRow = ({
   lang,
   isAuthed,
   scanning,
+  meta,
   onScan,
   onShowQr,
 }: DemoQrShopRowProps) => (
@@ -43,15 +45,23 @@ const DemoQrShopRow = ({
           {shop.name}
         </p>
         <p className="font-body text-xs text-muted-foreground">
-          <span aria-hidden>{shop.categoryEmoji} </span>
-          {t(
-            `demo.qr.category.${shop.categorySlug}` as Parameters<typeof t>[0],
-            lang
-          )}{' '}
-          ·{' '}
-          {t(
-            shop.kind === 'shop' ? 'demo.qr.kind.shop' : 'demo.qr.kind.service',
-            lang
+          {meta ?? (
+            <>
+              <span aria-hidden>{shop.categoryEmoji} </span>
+              {t(
+                `demo.qr.category.${shop.categorySlug}` as Parameters<
+                  typeof t
+                >[0],
+                lang
+              )}{' '}
+              ·{' '}
+              {t(
+                shop.kind === 'shop'
+                  ? 'demo.qr.kind.shop'
+                  : 'demo.qr.kind.service',
+                lang
+              )}
+            </>
           )}
         </p>
       </div>

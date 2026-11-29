@@ -12,6 +12,7 @@ interface ImportMetaEnv {
   readonly VITE_PUBLIC_APP_URL: string
   readonly VITE_ANDROID_STORE_URL: string
   readonly VITE_IOS_STORE_URL?: string
+  readonly VITE_DEMO_VIDEO_URL?: string
 }
 
 interface ImportMeta {
