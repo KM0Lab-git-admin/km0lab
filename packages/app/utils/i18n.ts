@@ -3123,6 +3123,113 @@ const D = {
     es: 'Código de invitación',
     en: 'Invitation code',
   } as Dict,
+  'demo.video.title': {
+    ca: 'Com funciona la demo',
+    es: 'Cómo funciona la demo',
+    en: 'How the demo works',
+  } as Dict,
+  'demo.video.play': {
+    ca: 'Reproduir el vídeo',
+    es: 'Reproducir el vídeo',
+    en: 'Play the video',
+  } as Dict,
+  'demo.video.duration': { ca: '0:25', es: '0:25', en: '0:25' } as Dict,
+  'demo.video.step1': {
+    ca: "Registra't",
+    es: 'Regístrate',
+    en: 'Sign up',
+  } as Dict,
+  'demo.video.step2': {
+    ca: 'Escaneja els 10 QR',
+    es: 'Escanea los 10 QR',
+    en: 'Scan the 10 QR codes',
+  } as Dict,
+  'demo.video.step3': {
+    ca: 'Mira els teus punts',
+    es: 'Mira tus puntos',
+    en: 'See your points',
+  } as Dict,
+  'demo.video.start': { ca: 'Començar', es: 'Empezar', en: 'Start' } as Dict,
+  'demo.video.skip': { ca: 'Saltar', es: 'Saltar', en: 'Skip' } as Dict,
+  'demo.video.replay': {
+    ca: 'Tornar a veure el vídeo',
+    es: 'Volver a ver el vídeo',
+    en: 'Watch the video again',
+  } as Dict,
+  'demo.qr.title': {
+    ca: 'QR de demostració',
+    es: 'QR de demostración',
+    en: 'Demo QR codes',
+  } as Dict,
+  'demo.qr.progress': {
+    ca: '{count} de {total}',
+    es: '{count} de {total}',
+    en: '{count} of {total}',
+  } as Dict,
+  'demo.qr.scan': { ca: 'Escanejar', es: 'Escanear', en: 'Scan' } as Dict,
+  'demo.qr.show': { ca: 'Veure el QR', es: 'Ver el QR', en: 'View QR' } as Dict,
+  'demo.qr.scanned': {
+    ca: 'Escanejat',
+    es: 'Escaneado',
+    en: 'Scanned',
+  } as Dict,
+  'demo.qr.sheet_hint': {
+    ca: "Escaneja'l amb un altre mòbil i guanya punts",
+    es: 'Escanéalo con otro móvil y gana puntos',
+    en: 'Scan it with another phone and earn points',
+  } as Dict,
+  'demo.qr.guest': {
+    ca: "Registra't per escanejar",
+    es: 'Regístrate para escanear',
+    en: 'Sign up to scan',
+  } as Dict,
+  'demo.qr.create_account': {
+    ca: 'Crear compte',
+    es: 'Crear cuenta',
+    en: 'Create account',
+  } as Dict,
+  'demo.qr.error': {
+    ca: 'No hem pogut carregar els comerços de la demo.',
+    es: 'No hemos podido cargar los comercios de la demo.',
+    en: "We couldn't load the demo businesses.",
+  } as Dict,
+  'demo.qr.scan_error': {
+    ca: "No s'ha pogut escanejar. Torna-ho a provar.",
+    es: 'No se ha podido escanear. Vuelve a intentarlo.',
+    en: "Couldn't scan. Please try again.",
+  } as Dict,
+  'demo.qr.kind.shop': { ca: 'Comerç', es: 'Comercio', en: 'Shop' } as Dict,
+  'demo.qr.kind.service': {
+    ca: 'Servei',
+    es: 'Servicio',
+    en: 'Service',
+  } as Dict,
+  'demo.qr.category.alimentacio': {
+    ca: 'Alimentació',
+    es: 'Alimentación',
+    en: 'Food',
+  } as Dict,
+  'demo.qr.category.cultura': {
+    ca: 'Cultura i lleure',
+    es: 'Cultura y ocio',
+    en: 'Culture and leisure',
+  } as Dict,
+  'demo.qr.category.moda': { ca: 'Moda', es: 'Moda', en: 'Fashion' } as Dict,
+  'demo.qr.category.restauracio': {
+    ca: 'Restauració',
+    es: 'Restauración',
+    en: 'Food & drink',
+  } as Dict,
+  'demo.qr.category.salut': {
+    ca: 'Salut i bellesa',
+    es: 'Salud y belleza',
+    en: 'Health and beauty',
+  } as Dict,
+  'demo.qr.category.serveis': {
+    ca: 'Serveis',
+    es: 'Servicios',
+    en: 'Services',
+  } as Dict,
 } as const
 
 export type TKey = keyof typeof D

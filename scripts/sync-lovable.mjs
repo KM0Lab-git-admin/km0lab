@@ -642,6 +642,9 @@ async function main() {
     : null
   if (state) {
     for (const [to, entry] of Object.entries(state.files ?? {})) {
+      // Un candado es de producción: el porte no lo pisa, así que no
+      // puede «perder» el cambio ni debe frenar el resto.
+      if (isLocked(to)) continue
       const abs = resolve(REPO_ROOT, to)
       if (!existsSync(abs)) continue
       if (sha(readFileSync(abs, 'utf8')) !== entry.final) {

@@ -15,12 +15,16 @@ import {
   useSetHomeTown,
   useTerritory,
   useScopeNews,
+  useDemoQrShops,
+  useDemoVideo,
 } from '@km0lab/app'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import type { HomeScopeProps } from '@/components/HomeContent'
 
+import DemoQrHomeCard from '@/components/DemoQrHomeCard'
+import DemoVideoSheet from '@/components/DemoVideoSheet'
 import HomeContent from '@/components/HomeContent'
 import { type HomeModule, type HomeModuleId } from '@/components/HomeModules'
 import NotificationsOverlay from '@/components/NotificationsOverlay'
@@ -52,6 +56,8 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
   const { lang } = useLang()
   const isShowcase = useAppStore((s) => s.isShowcase)
   const navigate = useNavigate()
+  const demoQr = useDemoQrShops()
+  const demoVideo = useDemoVideo(isShowcase)
   const preview = usePreviewState(false, false, false)
   const contentPath = (path: string) =>
     getContentPath(path, preview.isSample ? 'sample' : 'live')
@@ -209,6 +215,15 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
     cityName,
     townArtSrc: territory.loading ? null : territory.homeTown?.artUrl,
     showcaseBadge: isShowcase,
+    demoCard:
+      isShowcase && demoQr.data ? (
+        <DemoQrHomeCard
+          scanned={demoQr.data.scannedCount}
+          total={demoQr.data.total}
+          lang={lang}
+          onOpen={() => navigate('/demo-qr')}
+        />
+      ) : null,
     hasAlerts: hasUnread,
     onToggleAlerts: openNotifications,
     greeting,
@@ -270,6 +285,13 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
               container={sheetContainer}
             />
           )}
+          <DemoVideoSheet
+            open={isShowcase && demoVideo.open}
+            lang={lang}
+            container={sheetContainer}
+            onStart={demoVideo.close}
+            onSkip={demoVideo.close}
+          />
           <NotificationsOverlay
             open={notifOpen}
             items={notifications}

@@ -53,3 +53,4 @@ export * from './use-access-consent'
 // añadir (ensureBarrelExport) y el nombre quedaría duplicado.
 export { useAccessConsent } from './use-access-networks'
 export * from './use-legal-document'
+export * from './use-demo-qr'

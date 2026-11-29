@@ -1,13 +1,9 @@
 {
-  "source": "4c70bcb 2026-11-28T17:46:22Z",
+  "source": "8929c12 2026-11-29T20:20:56Z",
   "files": {
-    "apps/km0lab/src/components/AccessConsent.tsx": {
-      "generated": "cc1a4872598042ddad6052517b15cdd7055b60099c20e42d5770d4ab5a82fafb",
-      "final": "722b46e492fdef8c3ba2c094be12586e032b0d0eac1bde21ba6b8c973c049e42"
-    },
     "apps/km0lab/src/components/AccessProviderDoors.tsx": {
       "generated": "854feddf4272e98241ae66a285f46e8aefc7a7d7e18c59555c783d3e88b02831",
-      "final": "744c25292935c41a37c3ff676ffe7b62d805c735cbd19c3cf52619fdfea4c13a"
+      "final": "1f9c82fb8beb3ba12ba7364876a4d91c6a7aef7b262a47d08df4995e64086173"
     },
     "apps/km0lab/src/components/AccountAccessFlow.tsx": {
       "generated": "dd9f916366591813ba658f64e97e9d6c2c427a88aca90e766a1dd1ca4f1cd5cb",
@@ -15,7 +11,7 @@
     },
     "apps/km0lab/src/components/AccountAccessSheet.tsx": {
       "generated": "919d7b6d9215080df0546ebc23a2f129213568f7877c80ba77f0b784639a133b",
-      "final": "3dd51549191ec7b171d878282b5a65a4946c8eea401a700f9e5f3e3fd9ad723f"
+      "final": "ea62bdfe59fac86506be99d3f594ac558665a268b706bcef6ad0ae3fb97955f1"
     },
     "apps/km0lab/src/components/AccountBottomTabs.tsx": {
       "generated": "ecdf9666e05ef7806609e933793b14ad1df3f6873dca5489b095abf9201947c3",
@@ -37,41 +33,41 @@
       "generated": "25ffa95deac73da86d5720c80c37969e4b4a6c6b22ee6ffb4c873f0a2fe75ad2",
       "final": "ce5c9d300bfd7e6a5bac98833dd057d461adb7716076e6075ca9b3b48205576f"
     },
-    "apps/km0lab/src/components/EarnPointsCard.tsx": {
-      "generated": "8a921b27b1d965fe4fe856f897908bad707ad8ca929b90e1bfcebafa3056e3e7",
-      "final": "a223238f430a9de4ceeed914cd97b0a810b3cd039bdc92ec0990fcdcf58d1b29"
+    "apps/km0lab/src/components/DemoQrCodeSheet.tsx": {
+      "generated": "f9d3f6054806e2bdadb24d870bd4c5c0392a81cf36b475c9452e627ac4854620",
+      "final": "1154cfd02e127231ac4d0ec3e0f30052e5c2db429edd38fee1a1b8255012f540"
+    },
+    "apps/km0lab/src/components/DemoQrHomeCard.tsx": {
+      "generated": "db1e17a2e76db22c311493a6c9a7c2dee5283513eb4f71144ee040007708ea47",
+      "final": "06395e0946e385097d88bfb703144df86fb441ebd45220f96feb0158f6ac179d"
+    },
+    "apps/km0lab/src/components/DemoQrPattern.tsx": {
+      "generated": "5777ca785836687a1aa87f734a773f91eac08061124f7dbd113672ba358f30b4",
+      "final": "5777ca785836687a1aa87f734a773f91eac08061124f7dbd113672ba358f30b4"
+    },
+    "apps/km0lab/src/components/DemoQrProgress.tsx": {
+      "generated": "d666af543b9376fe2ec698475f7f9e9c8d3c1945b8a4593f86b2f9df29ec4cfa",
+      "final": "d666af543b9376fe2ec698475f7f9e9c8d3c1945b8a4593f86b2f9df29ec4cfa"
+    },
+    "apps/km0lab/src/components/DemoQrShopRow.tsx": {
+      "generated": "efcc3cc46a2961d0a2af9e1cf8c38074cef6fc5522f6affee7a399e4e1ef8bc3",
+      "final": "7cf58c4ce10290e0bc460b62fea32650a36b86cd322e863cd0acaec80eb0352d"
+    },
+    "apps/km0lab/src/components/DemoVideoSheet.tsx": {
+      "generated": "df7750d8cb2d87fd29eb024ebd400cc8a8ec5f1eec3a2cc3599e82a54971c69f",
+      "final": "fb4e73e0233423bce6ea7c42c1ddb7e9137e02e20c6fe27c818082c69e1660ef"
     },
     "apps/km0lab/src/components/EmailRequestStep.tsx": {
       "generated": "804681c18383b01262b4281a42743c50e57349444b6e93708490c5713a43c536",
       "final": "2377e4cfc61677ee1289cde8e983a3c2144391c92bf82da67fc52d447bfd8fc7"
     },
-    "apps/km0lab/src/components/EventHeroCarousel.tsx": {
-      "generated": "8415b726a59207cff3ed274d65b2d5cb063427d42db0c7a830f2029b5444795f",
-      "final": "4cdb49fcc7919255c469407b12bdea42c34f6c36d5ffeedb5ce3d59becf7fc77"
-    },
     "apps/km0lab/src/components/FilterChip.tsx": {
       "generated": "023edb26a12caffc931d6b6d77eeaaea8f7fb674fa504039563bb7c699232243",
       "final": "878e3a1bba9f6fb0fab4a65251b67f17183c5e03100faf064a39f680141e8d11"
     },
-    "apps/km0lab/src/components/HomeContent.tsx": {
-      "generated": "7991446ce0aed788ae29e67569d93ce37358839dd1e25c145816c36a8a96d16c",
-      "final": "858552ee926c2c658020a56a479979ea1beeedbe9d97224336b6cd84ae415f83"
-    },
-    "apps/km0lab/src/components/HomeHero.tsx": {
-      "generated": "14af71813c0629ab65ce5f75405423e7d52752a1131ab8fd12692994c168d9d4",
-      "final": "230a72b19c737bd32352782a6f163ebacee303c5f197d5c4e4873b5189fc0549"
-    },
     "apps/km0lab/src/components/HomeModules.tsx": {
       "generated": "49e03737bcacc1c188c1e10181097bfa08b227c8d1917e14012291a34a113cdd",
       "final": "01db1540c62d2cdb0fc2ca9802007fc1f36d280a607431cd580e0a69fcc1212a"
-    },
-    "apps/km0lab/src/components/InviteHomeCard.tsx": {
-      "generated": "184c07228e4d7b33a4b7be909668a2f8651b6a6a5c6fbbfe38c4c54bb98c1083",
-      "final": "63ac1725d1a115480d1227cd04e4ee8da44b052058621c9485d2cae3b3b740ab"
-    },
-    "apps/km0lab/src/components/JoinCard.tsx": {
-      "generated": "9b618553e45a7d7606d8d6f65e6b96f1629f9e2c8ddd131d055602a732a3d253",
-      "final": "60db9d6d4aaad313344d740ca1be667be9d067f154c95903e1c4adcf066fcf70"
     },
     "apps/km0lab/src/components/Km0Logo.tsx": {
       "generated": "e308e5a0e5cdd43498ce30153adfe2a16fb921031032d55ce049003be1b74c10",
@@ -93,10 +89,6 @@
       "generated": "38768b5a1704c405d4fd3e40826e094731549c39b8d99493df5cea30642c2343",
       "final": "38768b5a1704c405d4fd3e40826e094731549c39b8d99493df5cea30642c2343"
     },
-    "apps/km0lab/src/components/MerchantPromosPreview.tsx": {
-      "generated": "ba4ee784b6516e95a5fc5b92c6a248c0aca6d5ad30dffd2a49f827759036df29",
-      "final": "65db53ef987498c526946a3e92e0c0503efd829d5d19c86f1002d007ed354eda"
-    },
     "apps/km0lab/src/components/NoticiaCard.tsx": {
       "generated": "1968f95a9d2e2d4fc34a0e5895566fe705e5f05cd857a8b57719d0cb66031c83",
       "final": "6cacfd5f40187fe595c6afdc795f86670df8474beaf358c53558ab6fa80dfc20"
@@ -107,11 +99,7 @@
     },
     "apps/km0lab/src/components/NotificationsOverlay.tsx": {
       "generated": "4c8da1f1d031764ef3c028f276c27dd62f05d12588428aae6508a45105fbc575",
-      "final": "e22f211d56d412bbb4dd9ad3aafb6f7d332adaefd338162700633e6210a2a65d"
-    },
-    "apps/km0lab/src/components/PointsCard.tsx": {
-      "generated": "efe4907b8993437c6cacf24a667f1b34a6bb7c347a28b2a2fd7f7bb3dd38fa27",
-      "final": "696a563463f90ff136fd37b5ac53cb9425359da86188b31246e02c4e578d223d"
+      "final": "4140c81fe5604b5f9a791c3bcc01f5672e8e0d8d14f9b1cf67a6d2d42ed5f744"
     },
     "apps/km0lab/src/components/PointsCoin.tsx": {
       "generated": "511f439335b68a2c502bbc721c5178c1dcaefec8331c6223a9dd4675312fe529",
@@ -137,17 +125,13 @@
       "generated": "03f4a05a43253602c905d1505af1f96d659f29cd6f2a033e4cfe2e6450890e13",
       "final": "e7bf71f2b2cdd753cc245d9fdd5c7890e356266a6359fe48907897b21d3369d6"
     },
-    "apps/km0lab/src/components/RewardsPreview.tsx": {
-      "generated": "c158841cde177460eea4e9c5abb538d344a78bba487984884855dedcce42fbc2",
-      "final": "b6dc76173eb0e9653437f3c105d3bb71fcde9d0d71248f4e77cf889999ab0224"
-    },
     "apps/km0lab/src/components/ScreenHeader.tsx": {
       "generated": "1031f0d2f19ccd4ee8e34f5f39496636ce8e9c4124941ba705282302afbceeac",
       "final": "64349ed2ac3e449c98ca7f4764c683ba360a780eba00dd4fe894adbed8c5caa6"
     },
     "apps/km0lab/src/components/ScreenStatus.tsx": {
       "generated": "a72c99146d59fb3a192b45421fa2720c4575f279a4b7db318b152464850ace07",
-      "final": "d64ecfdf00f0ff5a25bf47fa89a917cc2e958123843c3840dae4885a53aa18f9"
+      "final": "a24360532605d74f84a4acb19b44897f575468898ed759fef479270acba2ba49"
     },
     "apps/km0lab/src/components/SectionHeader.tsx": {
       "generated": "f08c850161f249baf3d8185fcc49d48f4718510500775520f476c522fa095c59",
@@ -157,17 +141,9 @@
       "generated": "eeece8cdbd68baed13da5bcac82cf30d116698f9bf8e1b7bd4225161cecb53dd",
       "final": "4cae421a370874e6089f6b9e7081720484b1798f375d747e890957c22bf574dc"
     },
-    "apps/km0lab/src/components/ShareChannelsSheet.tsx": {
-      "generated": "0e4db07fce98fa11d49f67f88d90bd73e0675a2627dd26823494285c469d006d",
-      "final": "e2d33e803ca2a4881351d847609853c747d68bb94e1e9b40f5e4acdc6359d7e3"
-    },
     "apps/km0lab/src/components/ShopPickupList.tsx": {
       "generated": "f6508c511b920d09701dc4f7e48b1c801f41762424f7fae0efb4cdba9c2a2280",
-      "final": "bd0a140cf62096b52b5b17c75122c29c5d19eb83fd8fb69061263be64c097673"
-    },
-    "apps/km0lab/src/components/SignInMethodsSection.tsx": {
-      "generated": "65737acb89f0aa3d8595e3d91d2893a8a6f024a4907220547de62c088dd9fbab",
-      "final": "5e2561f55f190823dfb1f326aeb737304ae4b213e44c224dacfaf0ec323fe412"
+      "final": "d2f94682b882e2a8da6a27b4b7d3de7c2e3da8185a1302898b848af0a1d541d2"
     },
     "apps/km0lab/src/components/SocialSignInButton.tsx": {
       "generated": "8f4a9261f9470a2f26a7bba0f2a086f518acd51525825f74f58138f9c58e349c",
@@ -181,21 +157,13 @@
       "generated": "568b6f050b1ccbaa27737916ed200adc61c42170690731c6b9f253258662da06",
       "final": "33e4fd706eb07d90b8a79865da6643149456001bf58df37fe72e62f8fa6d89d0"
     },
-    "apps/km0lab/src/components/TownArt.tsx": {
-      "generated": "a2ad99e650e1a9b7d593e038b5bb9c2497f11866de23a5c74c0d16b029bbde47",
-      "final": "64d9a1b8517a3d6b000991ff79a7a45c0e97e6aed027da4b7ce9ba88268e1390"
-    },
     "apps/km0lab/src/components/TownPickerSheet.tsx": {
       "generated": "a8a6348b56de0cf2cd91ed90b85590ab9e9102ec7d542cca759dbd34953062bd",
-      "final": "e8a18b01c555772de773070f3bf47beeb5711c0f5b0d392b21d5a5b0379945b3"
+      "final": "94a123a5e5879926f25356838f905416ce219a264183149d7c94b952c77a26b3"
     },
     "apps/km0lab/src/components/TownTag.tsx": {
       "generated": "318ecec6f7b8f92c8d67027c58a6fe4303428fc882c8a8dc25271856c4dd67ee",
       "final": "f66b36fd79050e0e2f6c63f7ede18760706e4ae62ccef53db90e44448bc8f103"
-    },
-    "apps/km0lab/src/components/UserGreeting.tsx": {
-      "generated": "33a2576093001a901d77641caf21813c90e338b23e0e7e810697711c898e7b3f",
-      "final": "9ffb64f748f427115833bdff976d71240733417b5127d1a11267bcc9bb9ce155"
     },
     "apps/km0lab/src/components/WhenTabs.tsx": {
       "generated": "93133340bb83e4df55a3208f35ac47d69119503779feefe4bafa946f7b9ecdae",
@@ -209,10 +177,6 @@
       "generated": "8a25ccf235cc7a48bbadbf78bf428fb36d78ba59e9875ba64f1abeec852badd3",
       "final": "ddf3a93c6a0997a1e0027dcf43942abfdb2811f9e299f19b45af74d93cb60688"
     },
-    "apps/km0lab/src/data/inviteConfig.ts": {
-      "generated": "9ec247bf0d161321d05183ef23854ea63bfb417469d1c70a691bfb061c876968",
-      "final": "9ec247bf0d161321d05183ef23854ea63bfb417469d1c70a691bfb061c876968"
-    },
     "apps/km0lab/src/data/legalRoutes.ts": {
       "generated": "b4e6a818a9c692c6f84ecc2970e4703a0200959a888b9296e4c5a6872da8f174",
       "final": "b4e6a818a9c692c6f84ecc2970e4703a0200959a888b9296e4c5a6872da8f174"
@@ -225,13 +189,9 @@
       "generated": "9a6901e6053558d6bf447a5c61fc078574efeaa0b7cdf5bbe648c7adcbf02d18",
       "final": "9a6901e6053558d6bf447a5c61fc078574efeaa0b7cdf5bbe648c7adcbf02d18"
     },
-    "apps/km0lab/src/data/townArt.ts": {
-      "generated": "95a397bf1bb77735e81dbfb6cf5521a66aa31055b0a1382841baef188de548c4",
-      "final": "95a397bf1bb77735e81dbfb6cf5521a66aa31055b0a1382841baef188de548c4"
-    },
     "apps/km0lab/src/pages/Agenda.tsx": {
       "generated": "b247f46e82403ca50b7b04fad2838e3ecb9cdf3e3f2e6a38e76f7fdaa85988fd",
-      "final": "468217601f19991b866e22b2cb7491f973192d0304e39e6a50779bd8bf6ccc5a"
+      "final": "f8ed63ad29af155d541f1173bd79e133b1f2c91d914ad0577554eba39c963721"
     },
     "apps/km0lab/src/pages/BusinessSignup.tsx": {
       "generated": "6ec2db35a69081e89cbe42eb5b8e503b2deb8accca5f6890708a3dc07921492a",
@@ -239,11 +199,15 @@
     },
     "apps/km0lab/src/pages/ComercDetall.tsx": {
       "generated": "3b2ae5529fad3eb892ff4e07f8710b7efd10a828a9594ca9b81b1d4c3fa2e17f",
-      "final": "5da6347b127b7cc96a64e7f09688eb801a07e4e587f589a57aea835757e6fdf7"
+      "final": "ad996f568e9b7172090a1dccf05dc400b14709ceeb4997a21555c3bd66dc1f05"
     },
     "apps/km0lab/src/pages/Comercos.tsx": {
       "generated": "e5a18c79050ecf134f4796b016fa38520b242b203be193969e93f503e3a0787f",
-      "final": "435bf0ec98d855342abe9c9a01ded52737d24488c03edab26ca663c77091eec4"
+      "final": "246ae84949ea56cdf61ca68e3dbda9546b09c94738da274f7d9d6b61a4943bd2"
+    },
+    "apps/km0lab/src/pages/DemoQr.tsx": {
+      "generated": "10b59f6a057d0ed37b9e3d9a8a934420bd92f1e32f269fb2c1a80d7bd6054463",
+      "final": "f0b96639589c18d04636577465068b9bd8ce048d0253e0a113edd16934398c13"
     },
     "apps/km0lab/src/pages/EmailOtpTemplate.tsx": {
       "generated": "788e8067db02da9b2a6c5d6c24f85c3cecfa4fac0c15a1a1b7c21cb9b0c23e73",
@@ -255,11 +219,11 @@
     },
     "apps/km0lab/src/pages/HistorialPunts.tsx": {
       "generated": "e294b33ebc4492117024791abe026a0c928dfb045a0e05ebd3641e31accfb079",
-      "final": "fedba3eeae58737deedbd720cb00f08c1e84e49a257ac996f2859a95e0afd2b5"
+      "final": "2d59bea2f0cb474a63971640dff6d4f41531dff376a6789834aa5ce1ecf58fd3"
     },
     "apps/km0lab/src/pages/Home.tsx": {
-      "generated": "40e88daaab41d3bcb00cee1d5d8d10600728337dd5550d70735e5cf6f2f8e0b3",
-      "final": "15a95e86cb98b116fe579b610d7851963160e840ec89b00774a07cc6bd3d19de"
+      "generated": "269503bbacee220b08dc03009b061b8d29a5aba1fa97f1d16405f06ef5d46226",
+      "final": "8d1abce00d6feed49850084eeb052daa743530ff45aed330035325b528d01c54"
     },
     "apps/km0lab/src/pages/HowItWorks.tsx": {
       "generated": "07143a2662803a8575c535b14f85a0776ab8329d5b2781e8e286a6db7ae89c8c",
@@ -283,7 +247,7 @@
     },
     "apps/km0lab/src/pages/MyInvitations.tsx": {
       "generated": "c447f94bdfd42ecd2681a4c41b1404d59779c50fd085a81629e49d3e8c30a87f",
-      "final": "0e473338d1836b73f5a6a8bc62f9b50431744bd8bfedda36ef493c0e03b0f270"
+      "final": "ecc104de20c3318b20cc0a5446f24e63a9a022b289bcdfea75671aed857d8b5a"
     },
     "apps/km0lab/src/pages/NotFound.tsx": {
       "generated": "310bcef38acce31422b3751f6de0bfc581966ae2a4d5eefadbf4731d29edfb58",
@@ -291,7 +255,7 @@
     },
     "apps/km0lab/src/pages/Noticias.tsx": {
       "generated": "79a35f823d44fe23dd70f7c62d0d5b6cced256bd31f8ed27697d2e4c56a9f14f",
-      "final": "b5d972aa350f936226cdc9ab21984d2e3226700a84f940cf686a9b5475d836fc"
+      "final": "e345e3deb9d4c3870624da95f3995410049a9396dadc24bb8c9ef6d2e3a013b8"
     },
     "apps/km0lab/src/pages/Onboarding.tsx": {
       "generated": "2ae33fcffce24570a57fd256c96b7689d304f0f23ad06768952c397b88304637",
@@ -303,15 +267,15 @@
     },
     "apps/km0lab/src/pages/PointsActions.tsx": {
       "generated": "c6b1dc052b180db6c82bc9f13b437d4767f373a74d33de31841b8d39e775d905",
-      "final": "7cf72e16e61832fe11d6edd0f549e588d6ddcdc343b48067e58a7a535ecb4be7"
+      "final": "183b9732e9e8f5cd267022574ff53811ef0f18007911dbba4e720053951dd18c"
     },
     "apps/km0lab/src/pages/Premis.tsx": {
       "generated": "a31c856dd8dac4cce73df71af7fc8478286b85339e73831b79f152932f376c16",
-      "final": "fc3ce5c6aafa965fcc5c50a163b568f1adb205e9d19c06df3b7e00e7529d11c9"
+      "final": "20d3c1c1c071cd848d3afde08b9f4a72d209581214b41a2c049f970c3add68d2"
     },
     "apps/km0lab/src/pages/PremisCanjats.tsx": {
       "generated": "bb2891d0562afe3a83d815835d400753aca12f446f5a8ecf06bab7a4bef679d0",
-      "final": "949f0101ad8563a324ebf5a7a7b4700a87baba8eedbdb31d644434e3e29c9e8a"
+      "final": "67c9689863521c2f4ff9de2c6bbdf70d6e615a55bd12cda460c3b840aedb1348"
     },
     "apps/km0lab/src/pages/Profile.tsx": {
       "generated": "0747710a9d8b5bc08187d51f3e699e64967bda33e4afd44233143e216bd2ec98",
@@ -325,17 +289,9 @@
       "generated": "2ced8277160c5b4c8c7ac988f6c656be381a9de86b919ccef17b5c09176a9ad9",
       "final": "2ced8277160c5b4c8c7ac988f6c656be381a9de86b919ccef17b5c09176a9ad9"
     },
-    "packages/app/hooks/use-breakpoint.tsx": {
-      "generated": "e51ae6aa217d6cf7b7d90818d0ac9e83bbb6325a4ef178867a083cbd807c8763",
-      "final": "e51ae6aa217d6cf7b7d90818d0ac9e83bbb6325a4ef178867a083cbd807c8763"
-    },
     "packages/app/hooks/use-drag-scroll.ts": {
       "generated": "b8317175dc44ec31cf5d582c675dbd0cbcbd83351388b48a9fc585ebd012125f",
       "final": "b8317175dc44ec31cf5d582c675dbd0cbcbd83351388b48a9fc585ebd012125f"
-    },
-    "packages/app/hooks/use-mobile.tsx": {
-      "generated": "3bfe5132a9d5c01405a995a47f2e827c7c7480d11ea8a33419e695bf4dab2be7",
-      "final": "3bfe5132a9d5c01405a995a47f2e827c7c7480d11ea8a33419e695bf4dab2be7"
     },
     "packages/app/types/access.ts": {
       "generated": "eb4a98541a887dff81795931aafda62b6a7679f1e963e02b0afafaa3857050b6",
@@ -353,6 +309,10 @@
       "generated": "70f517241cbeb567cc0fc9e1c8d8489eaea43740bfcc5237964ebd6e65df8c21",
       "final": "70f517241cbeb567cc0fc9e1c8d8489eaea43740bfcc5237964ebd6e65df8c21"
     },
+    "packages/app/types/demoQr.ts": {
+      "generated": "9c8eaddab5f1d8c947927e84c476067f81a1fc4fa7f5ec9fb64e344e6034637f",
+      "final": "9c8eaddab5f1d8c947927e84c476067f81a1fc4fa7f5ec9fb64e344e6034637f"
+    },
     "packages/app/types/invitation.ts": {
       "generated": "09c3bf3e677c0da9d4e22f02b67918eff31a1e959596b0820375ddfc21885872",
       "final": "09c3bf3e677c0da9d4e22f02b67918eff31a1e959596b0820375ddfc21885872"
@@ -364,10 +324,6 @@
     "packages/app/types/points.ts": {
       "generated": "c938245b795b157f34bf99ed0a8785388fb968dab3a2b01712b94f138223d350",
       "final": "c938245b795b157f34bf99ed0a8785388fb968dab3a2b01712b94f138223d350"
-    },
-    "packages/app/types/promo.ts": {
-      "generated": "006a49d29b53f4fbde43d436f6bf686e5051876cd7540f11bdc1bd8a16ebb728",
-      "final": "006a49d29b53f4fbde43d436f6bf686e5051876cd7540f11bdc1bd8a16ebb728"
     },
     "packages/app/types/redemption.ts": {
       "generated": "949f60972932ef133262f117a967413706f45edafad592431f371fb0b24fe9e4",
@@ -390,8 +346,8 @@
       "final": "a661bb20d7eecf2b0289f3a2cac95857aea0e5d7148dd5d3da1496bae2033a38"
     },
     "packages/app/utils/i18n.ts": {
-      "generated": "467409b3a7637b0e4cc8ecbdcd9133d7e573f486005df1c1643d26b078b01bcd",
-      "final": "467409b3a7637b0e4cc8ecbdcd9133d7e573f486005df1c1643d26b078b01bcd"
+      "generated": "0f35b969eec9ed96f6be9665117b87f958fee03539312013656b1a35e9adc177",
+      "final": "0f35b969eec9ed96f6be9665117b87f958fee03539312013656b1a35e9adc177"
     },
     "packages/app/utils/inviteProgress.ts": {
       "generated": "5131719e2f8e927cc9ef501660c9561536e55b4eb79b1a263151a851a913f615",
@@ -416,14 +372,6 @@
     "packages/components/ui/checkbox.tsx": {
       "generated": "5cb48e44168dd7ab89779362d41c3011b209bb1b8ab38019d2030a91fa825ebe",
       "final": "dd22d8738364d5a49956f2ac35a25ddc881efdc1618d454d7bbded36a04afa6c"
-    },
-    "packages/components/ui/dialog.tsx": {
-      "generated": "f0cdceff702afc42a8aa438f6f10105d06db8a69b3ebeb61402458b669b5298e",
-      "final": "d00a0aa1b1a3aea9612a694e0f53cebe7cd96aca0686bf3e3203670f561cdfcc"
-    },
-    "packages/components/ui/drawer.tsx": {
-      "generated": "3a17a7af72a55b99a87421d4342ce7901b32e4b95c56c8e821738e9ea7023608",
-      "final": "3a17a7af72a55b99a87421d4342ce7901b32e4b95c56c8e821738e9ea7023608"
     },
     "packages/components/ui/form.tsx": {
       "generated": "555ba467c0db05727114e6512af61b59c2a140bcaee7a2f6d5283eae126debee",

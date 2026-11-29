@@ -10,21 +10,22 @@ import type {
   ApiReward,
   InvitationsSummary,
 } from '@km0lab/app'
+import type { ReactNode } from 'react'
 
 import BottomTabs from '@/components/AccountBottomTabs'
 import EarnPointsCard from '@/components/EarnPointsCard'
 import EventHeroCarousel from '@/components/EventHeroCarousel'
 import HomeHero from '@/components/HomeHero'
 import HomeModules, { type HomeModule } from '@/components/HomeModules'
-import PointsCard from '@/components/PointsCard'
-import ScreenStatus from '@/components/ScreenStatus'
-import JoinCard from '@/components/JoinCard'
-import RewardsPreview from '@/components/RewardsPreview'
-import MerchantPromosPreview from '@/components/MerchantPromosPreview'
 import InviteHomeCard from '@/components/InviteHomeCard'
+import JoinCard from '@/components/JoinCard'
+import MerchantPromosPreview from '@/components/MerchantPromosPreview'
+import NoticiaCard from '@/components/NoticiaCard'
+import PointsCard from '@/components/PointsCard'
+import RewardsPreview from '@/components/RewardsPreview'
+import ScreenStatus from '@/components/ScreenStatus'
 import SectionHeader from '@/components/SectionHeader'
 import { useLang } from '@/contexts/LangContext'
-import NoticiaCard from '@/components/NoticiaCard'
 
 export interface HomeContentProps {
   contentState?: ScreenState
@@ -78,6 +79,8 @@ export interface HomeContentProps {
   scope?: HomeScopeProps
   /** Showcase mark shown above the town name in Home's header. */
   showcaseBadge?: boolean
+  /** Showcase-only card placed first under the header. */
+  demoCard?: ReactNode
 }
 
 export interface HomeScopeProps {
@@ -101,6 +104,7 @@ const HomeContent = ({
   cityName,
   townArtSrc,
   showcaseBadge = false,
+  demoCard,
   hasAlerts,
   onToggleAlerts,
   points,
@@ -172,6 +176,7 @@ const HomeContent = ({
             emptyKey="news.empty.title"
             onRetry={onRetryContent}
           />
+          {demoCard}
           {contentState === 'ready' && (
             <>
               {scope && (

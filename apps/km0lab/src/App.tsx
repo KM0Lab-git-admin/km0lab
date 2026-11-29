@@ -47,6 +47,7 @@ const Premis = lazy(() => import('./pages/Premis'))
 const PremisCanjats = lazy(() => import('./pages/PremisCanjats'))
 const Comercos = lazy(() => import('./pages/Comercos'))
 const ComercDetall = lazy(() => import('./pages/ComercDetall'))
+const DemoQr = lazy(() => import('./pages/DemoQr'))
 const Scanner = lazy(() => import('./pages/Scanner'))
 const ScannerSuccess = lazy(() => import('./pages/ScannerSuccess'))
 const ScanDeepLink = lazy(() => import('./pages/ScanDeepLink'))
@@ -243,6 +244,16 @@ function AppRoutes() {
             <RequireSetup need="location">
               <DeviceShell>
                 <ComercDetall />
+              </DeviceShell>
+            </RequireSetup>
+          }
+        />
+        <Route
+          path="/demo-qr"
+          element={
+            <RequireSetup need="location">
+              <DeviceShell>
+                <DemoQr />
               </DeviceShell>
             </RequireSetup>
           }
