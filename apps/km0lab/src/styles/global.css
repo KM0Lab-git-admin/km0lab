@@ -63,6 +63,7 @@
     --brand-facebook: 214 89% 52%;
     --brand-apple: 0 0% 0%;
     /* Sombras del acabado Burbuja (espejo de Lovable src/index.css). */
+    --space-town-art: 5px;
     --shadow-bubble: 0 10px 30px -18px hsl(var(--km0-blue-800) / 0.35);
     --shadow-bubble-yellow: 0 8px 18px -10px hsl(var(--km0-yellow-600) / 0.8);
     --shadow-bubble-blue: 0 8px 18px -10px hsl(var(--km0-blue-700) / 0.8);
@@ -245,6 +246,55 @@
   /* Filtros / chips: envuelven; nunca carril horizontal. */
   .chip-row {
     @apply flex min-w-0 flex-wrap items-center gap-2 overflow-x-hidden;
+  }
+
+  /* La ilustración queda a la derecha, a la altura del texto, pegada al
+     borde inferior. El margen vive aquí, no en un cálculo del img. */
+  .home-hero-band {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-town-art);
+    align-items: stretch;
+    padding-top: 1rem;
+    padding-inline: 1rem;
+  }
+
+  .home-hero-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    padding-bottom: var(--space-town-art);
+  }
+
+  .home-hero-bell {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    transform: scale(0.9);
+    transform-origin: top right;
+  }
+
+  .home-hero-art-slot {
+    position: relative;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .home-hero-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    pointer-events: none;
+    user-select: none;
+    object-fit: contain;
+    object-position: right bottom;
   }
 }
 
