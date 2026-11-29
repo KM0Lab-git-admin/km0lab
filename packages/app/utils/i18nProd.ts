@@ -40,6 +40,11 @@ const DP = {
   'business.email.access_hint': EMPTY,
   // ── Textos que producción dice distinto que la maqueta ─────────────
   'postal.placeholder': { ca: '00000', es: '00000', en: '00000' } as Dict,
+  'postal.demo_hint': {
+    ca: 'Per a la demostració, escriu 00000 i tria la població.',
+    es: 'Para la demostración, escribe 00000 y elige la población.',
+    en: 'For the demo, type 00000 and choose the town.',
+  } as Dict,
   // Pantalla «actualiza la app» (docs/VERSIONES.md). Es de producción.
   'update.title': {
     ca: "Cal actualitzar l'app",

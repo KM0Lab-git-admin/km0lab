@@ -343,6 +343,9 @@ const PostalCode = () => {
               className="flex-1 bg-transparent font-ui text-lg text-foreground placeholder:text-muted-foreground/50 outline-none"
             />
           </div>
+          <p className="px-1 font-body text-xs leading-relaxed text-muted-foreground">
+            {t('postal.demo_hint', lang)}
+          </p>
           {showError && (
             <div className="flex items-center gap-1.5 text-destructive font-ui text-sm px-1">
               <AlertTriangle size={14} />
