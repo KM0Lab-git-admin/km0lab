@@ -149,6 +149,8 @@ export const rewardOutSchema = z.object({
   conditions: z.string().nullable().optional(),
   status: z.string(),
   shop_ids: z.array(z.string()).default([]),
+  demo_only: z.boolean().optional().default(false),
+  redeemable: z.boolean().optional().default(true),
 })
 export type RewardOut = z.infer<typeof rewardOutSchema>
 
@@ -308,6 +310,10 @@ export const redemptionOutSchema = z.object({
   amount_applied: z.string().nullable().optional(),
   payment_id: z.string().nullable().optional(),
   delivered_at: z.string().nullable().optional(),
+  ship_name: z.string().nullable().optional(),
+  ship_address: z.string().nullable().optional(),
+  ship_size: z.string().nullable().optional(),
+  ship_phone: z.string().nullable().optional(),
   requested_at: z.string(),
   is_fake: z.boolean().default(false),
   events: z.array(redemptionEventOutSchema).default([]),

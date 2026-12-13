@@ -1,8 +1,9 @@
-import { usePickupShops, t, tf } from '@km0lab/app'
+import { usePickupShops, t, tf, type ShippingDetails } from '@km0lab/app'
 import { Button } from '@km0lab/ui'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Coins, PackageCheck, Store } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 
 import type {
@@ -23,11 +24,19 @@ export interface RedeemMerchandiseOverlayProps {
   reward: Reward
   currentPoints: number
   onClose: () => void
-  onConfirmed: (pickupShop: PickupShop) => Promise<Redemption>
+  onConfirmed: (opts: {
+    pickupShop?: PickupShop | null
+    shipping?: ShippingDetails
+  }) => Promise<Redemption>
 }
 
 const fmt = (n: number) => n.toLocaleString('es-ES')
-type RedemptionStep = 'confirm' | 'pickup' | 'pending'
+type RedemptionStep = 'confirm' | 'pickup' | 'ship' | 'pending'
+
+const SIZES = ['XS', 'S', 'M', 'L', 'XL'] as const
+const fieldCls =
+  'w-full rounded-xl border-2 border-km0-blue-700/20 bg-background px-3 font-body text-base text-foreground placeholder:text-muted-foreground focus:border-km0-blue-700 focus:outline-none'
+const inputCls = `h-11 ${fieldCls}`
 
 const RedeemMerchandiseOverlay = ({
   reward,
@@ -43,6 +52,11 @@ const RedeemMerchandiseOverlay = ({
   const [selectedShop, setSelectedShop] = useState<PickupShopOption | null>(
     null
   )
+  const [shipName, setShipName] = useState('')
+  const [shipAddress, setShipAddress] = useState('')
+  const [shipSize, setShipSize] = useState('')
+  const [shipPhone, setShipPhone] = useState('')
+  const shipsHome = Boolean(reward.demoOnly)
 
   const balanceAfter = useMemo(
     () => Math.max(0, currentPoints - reward.costPoints),
@@ -50,10 +64,24 @@ const RedeemMerchandiseOverlay = ({
   )
 
   const handleRequest = async () => {
-    if (submitting || !selectedShop) return
+    if (submitting) return
+    if (shipsHome) {
+      if (!shipName.trim() || !shipAddress.trim() || !shipSize) return
+    } else if (!selectedShop) return
     setSubmitting(true)
     try {
-      await onConfirmed(selectedShop)
+      await onConfirmed(
+        shipsHome
+          ? {
+              shipping: {
+                name: shipName.trim(),
+                address: shipAddress.trim(),
+                size: shipSize,
+                phone: shipPhone.trim() || undefined,
+              },
+            }
+          : { pickupShop: selectedShop }
+      )
       setStep('pending')
     } catch {
       toast.error(t('account.error', lang))
@@ -67,7 +95,9 @@ const RedeemMerchandiseOverlay = ({
       ? t('redeem_merch.title_confirm', lang)
       : step === 'pickup'
         ? t('redeem_merch.title_pickup', lang)
-        : t('redeem_merch.title_pending', lang)
+        : step === 'ship'
+          ? t('redeem_ship.send', lang)
+          : t('redeem_merch.title_pending', lang)
 
   const noPickupShops =
     !pickup.loading &&
@@ -105,7 +135,11 @@ const RedeemMerchandiseOverlay = ({
       title={title}
       lang={lang}
       container={container}
-      footer={step === 'pickup' && !noPickupShops ? pickupFooter : undefined}
+      footer={
+        step === 'pickup' && !noPickupShops && !shipsHome
+          ? pickupFooter
+          : undefined
+      }
     >
       <p className="mb-3 font-body text-[11px] text-muted-foreground">
         {t('account.demo', lang)}
@@ -164,30 +198,43 @@ const RedeemMerchandiseOverlay = ({
               </div>
             </div>
 
-            <ol className="space-y-3 rounded-2xl border border-km0-blue-100 bg-card p-4">
-              {(
-                [
-                  'redeem_merch.step1',
-                  'redeem_merch.step2',
-                  'redeem_merch.step3',
-                ] as const
-              ).map((key, index) => (
-                <li key={key} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-km0-blue-800 font-ui text-[11px] font-black text-primary-foreground">
-                    {index + 1}
-                  </span>
-                  <p className="font-body text-xs text-km0-blue-900">
-                    {t(key, lang)}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            {shipsHome ? (
+              <p className="font-body text-xs leading-relaxed text-muted-foreground">
+                {t('redeem_ship.legal', lang)}{' '}
+                <Link to="/demo-qr" className="underline">
+                  {t('demo.bases', lang)}
+                </Link>
+                {' · '}
+                <Link to="/privacitat" className="underline">
+                  {t('legal.privacy.title', lang)}
+                </Link>
+              </p>
+            ) : (
+              <ol className="space-y-3 rounded-2xl border border-km0-blue-100 bg-card p-4">
+                {(
+                  [
+                    'redeem_merch.step1',
+                    'redeem_merch.step2',
+                    'redeem_merch.step3',
+                  ] as const
+                ).map((key, index) => (
+                  <li key={key} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-km0-blue-800 font-ui text-[11px] font-black text-primary-foreground">
+                      {index + 1}
+                    </span>
+                    <p className="font-body text-xs text-km0-blue-900">
+                      {t(key, lang)}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            )}
 
             <div className="flex flex-col gap-2 pt-1">
               <Button
                 variant="bubbleSurface"
                 type="button"
-                onClick={() => setStep('pickup')}
+                onClick={() => setStep(shipsHome ? 'ship' : 'pickup')}
                 className="w-full rounded-full bg-km0-yellow-400 py-3.5 font-ui text-sm font-black text-km0-blue-900 transition-transform hover:bg-km0-yellow-500 active:scale-[0.98]"
               >
                 {t('redeem_merch.cta_continue', lang)}
@@ -201,6 +248,84 @@ const RedeemMerchandiseOverlay = ({
                 {t('common.cancel', lang)}
               </Button>
             </div>
+          </motion.div>
+        ) : step === 'ship' ? (
+          <motion.div
+            key="ship"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="flex flex-col gap-3 px-4 pb-5"
+          >
+            <label className="flex flex-col gap-1 font-ui text-sm font-extrabold text-km0-blue-800">
+              {t('redeem_ship.name', lang)}
+              <input
+                className={inputCls}
+                value={shipName}
+                maxLength={120}
+                onChange={(event) => setShipName(event.target.value)}
+              />
+            </label>
+            <label className="flex flex-col gap-1 font-ui text-sm font-extrabold text-km0-blue-800">
+              {t('redeem_ship.address', lang)}
+              <textarea
+                className={fieldCls}
+                value={shipAddress}
+                maxLength={255}
+                rows={3}
+                onChange={(event) => setShipAddress(event.target.value)}
+              />
+            </label>
+            <fieldset className="flex flex-col gap-2">
+              <legend className="font-ui text-sm font-extrabold text-km0-blue-800">
+                {t('redeem_ship.size', lang)}
+              </legend>
+              <div className="flex flex-wrap gap-2">
+                {SIZES.map((size) => (
+                  <Button
+                    key={size}
+                    type="button"
+                    variant={
+                      shipSize === size ? 'bubblePrimary' : 'bubbleSecondary'
+                    }
+                    onClick={() => setShipSize(size)}
+                    className="min-h-11 flex-1"
+                  >
+                    {size}
+                  </Button>
+                ))}
+              </div>
+            </fieldset>
+            <label className="flex flex-col gap-1 font-ui text-sm font-extrabold text-km0-blue-800">
+              {t('redeem_ship.phone', lang)}
+              <input
+                className={inputCls}
+                value={shipPhone}
+                maxLength={40}
+                onChange={(event) => setShipPhone(event.target.value)}
+              />
+            </label>
+            <Button
+              type="button"
+              variant="bubblePrimary"
+              disabled={
+                submitting ||
+                !shipName.trim() ||
+                !shipAddress.trim() ||
+                !shipSize
+              }
+              onClick={handleRequest}
+            >
+              {t('redeem_ship.send', lang)}
+            </Button>
+            <Button
+              type="button"
+              variant="bubbleLink"
+              onClick={() => setStep('confirm')}
+            >
+              {t('common.back', lang)}
+            </Button>
           </motion.div>
         ) : step === 'pickup' ? (
           <motion.div
@@ -236,9 +361,11 @@ const RedeemMerchandiseOverlay = ({
                 {t('redeem_merch.status_pending', lang)}
               </p>
               <p className="mt-2 font-body text-sm text-primary-foreground">
-                {tf('redeem_merch.pending_hint', lang, {
-                  shop: selectedShop?.name ?? '',
-                })}
+                {shipsHome
+                  ? t('redeem_ship.pending', lang)
+                  : tf('redeem_merch.pending_hint', lang, {
+                      shop: selectedShop?.name ?? '',
+                    })}
               </p>
             </div>
 
@@ -263,28 +390,30 @@ const RedeemMerchandiseOverlay = ({
               </span>
             </div>
 
-            <div className="space-y-3 rounded-2xl border border-km0-blue-100 bg-card p-4">
-              <div className="flex items-start gap-3">
-                <Store
-                  size={18}
-                  className="mt-0.5 shrink-0 text-km0-blue-800"
-                />
-                <p className="font-body text-xs text-km0-blue-900">
-                  {tf('redeem_merch.instructions_pickup', lang, {
-                    shop: selectedShop?.name ?? '',
-                  })}
-                </p>
+            {!shipsHome && (
+              <div className="space-y-3 rounded-2xl border border-km0-blue-100 bg-card p-4">
+                <div className="flex items-start gap-3">
+                  <Store
+                    size={18}
+                    className="mt-0.5 shrink-0 text-km0-blue-800"
+                  />
+                  <p className="font-body text-xs text-km0-blue-900">
+                    {tf('redeem_merch.instructions_pickup', lang, {
+                      shop: selectedShop?.name ?? '',
+                    })}
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <PackageCheck
+                    size={18}
+                    className="mt-0.5 shrink-0 text-km0-teal-700"
+                  />
+                  <p className="font-body text-xs text-km0-blue-900">
+                    {t('redeem_merch.instructions_confirm', lang)}
+                  </p>
+                </div>
               </div>
-              <div className="flex items-start gap-3">
-                <PackageCheck
-                  size={18}
-                  className="mt-0.5 shrink-0 text-km0-teal-700"
-                />
-                <p className="font-body text-xs text-km0-blue-900">
-                  {t('redeem_merch.instructions_confirm', lang)}
-                </p>
-              </div>
-            </div>
+            )}
 
             <Button
               variant="bubbleSurface"

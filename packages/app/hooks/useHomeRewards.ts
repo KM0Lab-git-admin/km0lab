@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import { listPublicRewards } from '../services/rewards'
+import { listMyRewards, listPublicRewards } from '../services/rewards'
 import { useAppStore } from '../stores/useAppStore'
 import { isDemoPostalCode } from '../utils/demoTown'
 import { toReward } from '../utils/rewardMapper'
@@ -8,13 +8,12 @@ import { toReward } from '../utils/rewardMapper'
 import type { Reward } from '../types/reward'
 
 /**
- * useHomeRewards — catálogo público de premios del municipio.
+ * useHomeRewards — catálogo de premios del municipio.
  *
- * Llama a GET /rewards/public?postal_code={cp}&lang={lang}
- * usando CP e idioma del store. Sin CP no hace fetch. El endpoint traduce
- * name/description/conditions según lang. Home recorta a 5 activos; el
- * listado usa el catálogo entero.
- * Con CP demo (00000) pasa demo=true para pedir la partición is_fake.
+ * Con sesión llama a GET /rewards?lang= (incluye el premio de la demo y
+ * `redeemable`). Sin sesión, GET /rewards/public?postal_code={cp}&lang={lang}.
+ * Con CP demo (00000) y sin sesión, pasa demo=true para la partición is_fake.
+ * Sin CP no hace fetch. Home recorta a 5 activos; el listado usa el entero.
  */
 
 export function useHomeRewards(): {
@@ -25,6 +24,7 @@ export function useHomeRewards(): {
 } {
   const postalCode = useAppStore((s) => s.postalCode)
   const lang = useAppStore((s) => s.lang)
+  const token = useAppStore((s) => s.token)
   const [rewards, setRewards] = useState<Reward[]>([])
   const [loading, setLoading] = useState(Boolean(postalCode))
   const [error, setError] = useState<string | null>(null)
@@ -44,10 +44,13 @@ export function useHomeRewards(): {
     setLoading(true)
     setError(null)
 
-    listPublicRewards(postalCode, {
-      lang,
-      demo: isDemoPostalCode(postalCode),
-    })
+    const request = token
+      ? listMyRewards({ lang })
+      : listPublicRewards(postalCode, {
+          lang,
+          demo: isDemoPostalCode(postalCode),
+        })
+    request
       .then((rows) => {
         if (cancelled) return
         setRewards(rows.map((r) => toReward(r, lang)))
@@ -65,7 +68,7 @@ export function useHomeRewards(): {
     return () => {
       cancelled = true
     }
-  }, [postalCode, lang, tick])
+  }, [postalCode, lang, token, tick])
 
   return { rewards, loading, error, reload }
 }

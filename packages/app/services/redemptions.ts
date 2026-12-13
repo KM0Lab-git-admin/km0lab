@@ -36,6 +36,13 @@ export const listMyRedemptions = async (): Promise<RedemptionOut[]> => {
 const isDeliveryReward = (kind: Reward['kind']) =>
   kind === 'product' || kind === 'ticket'
 
+export type ShippingDetails = {
+  name: string
+  address: string
+  size: string
+  phone?: string
+}
+
 export const redeemReward = async (
   reward: Pick<
     Reward,
@@ -47,16 +54,27 @@ export const redeemReward = async (
     | 'valueLabel'
     | 'imageUrl'
   >,
-  pickupShop?: Pick<PickupShop, 'id'> | null
+  pickupShop?: Pick<PickupShop, 'id'> | null,
+  shipping?: ShippingDetails | null
 ): Promise<Redemption> => {
   const shopId =
-    isDeliveryReward(reward.kind) && pickupShop?.id ? pickupShop.id : undefined
+    !shipping && isDeliveryReward(reward.kind) && pickupShop?.id
+      ? pickupShop.id
+      : undefined
   const out = await apiFetch('/redemptions', {
     method: 'POST',
     auth: true,
     body: {
       reward_id: reward.id,
       ...(shopId ? { shop_id: shopId } : {}),
+      ...(shipping
+        ? {
+            ship_name: shipping.name,
+            ship_address: shipping.address,
+            ship_size: shipping.size,
+            ...(shipping.phone ? { ship_phone: shipping.phone } : {}),
+          }
+        : {}),
     },
     schema: redemptionOutSchema,
   })

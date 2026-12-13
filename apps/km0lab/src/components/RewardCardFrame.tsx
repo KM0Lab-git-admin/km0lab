@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 
 import PointsCoin from '@/components/PointsCoin'
 import RewardArtwork from '@/components/RewardArtwork'
+import { cn } from '@/lib/utils'
 
 interface RewardCardFrameProps {
   title: string
@@ -11,6 +12,7 @@ interface RewardCardFrameProps {
   imageUrl?: string | null
   points: number
   badge?: ReactNode
+  featured?: boolean
   children: ReactNode
 }
 
@@ -21,9 +23,15 @@ const RewardCardFrame = ({
   imageUrl,
   points,
   badge,
+  featured,
   children,
 }: RewardCardFrameProps) => (
-  <article className="overflow-hidden rounded-3xl bg-card text-km0-blue-800 shadow-[var(--shadow-bubble)]">
+  <article
+    className={cn(
+      'overflow-hidden rounded-3xl bg-card text-km0-blue-800 shadow-[var(--shadow-bubble)]',
+      featured && 'ring-2 ring-km0-yellow-500'
+    )}
+  >
     <div className="relative">
       <RewardArtwork kind={kind} imageUrl={imageUrl} />
       <div className="absolute right-3 top-3 max-w-[85%]">{badge}</div>

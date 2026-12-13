@@ -182,7 +182,17 @@ const RedemptionCard = ({
         </div>
       </div>
 
-      {isPhysical && redemption.pickupShop ? (
+      {isPhysical && redemption.shipAddress ? (
+        <div>
+          <p className="font-ui font-bold text-xs text-km0-blue-900">
+            {redemption.shipName}
+            {redemption.shipSize ? ` · ${redemption.shipSize}` : ''}
+          </p>
+          <p className="mt-1 font-body text-xs text-km0-blue-800/60">
+            {redemption.shipAddress}
+          </p>
+        </div>
+      ) : isPhysical && redemption.pickupShop ? (
         <div>
           <p className="font-ui font-bold text-xs text-km0-blue-900">
             {t('redemptions.pickup_at', lang).replace(

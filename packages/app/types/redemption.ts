@@ -51,6 +51,9 @@ export interface Redemption {
   expiresAt?: string
   /** Data en què es va completar la validació/lliurament. */
   completedAt?: string
+  shipName?: string
+  shipAddress?: string
+  shipSize?: string
 }
 
 export function isPendingRedemption(redemption: Redemption): boolean {

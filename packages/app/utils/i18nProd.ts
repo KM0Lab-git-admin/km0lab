@@ -864,9 +864,59 @@ const DP = {
     en: 'You have completed the demo!',
   } as Dict,
   'demo.done.body': {
-    ca: 'La samarreta es demana al pas següent.',
-    es: 'La camiseta se pide en el paso siguiente.',
-    en: 'The t-shirt is requested in the next step.',
+    ca: 'Ja tens els punts per a la samarreta.',
+    es: 'Ya tienes los puntos para la camiseta.',
+    en: 'You now have the points for the t-shirt.',
+  } as Dict,
+  'demo.done.go': {
+    ca: 'Demanar la samarreta',
+    es: 'Pedir la camiseta',
+    en: 'Request the t-shirt',
+  } as Dict,
+  'demo.done.sold_out': {
+    ca: "S'han acabat les samarretes.",
+    es: 'Se han acabado las camisetas.',
+    en: 'The t-shirts have run out.',
+  } as Dict,
+  'rewards.later_town': {
+    ca: 'Disponible quan el programa arribi al teu poble',
+    es: 'Disponible cuando el programa llegue a tu pueblo',
+    en: 'Available when the programme reaches your town',
+  } as Dict,
+  'redeem_ship.legal': {
+    ca: "Necessitem la teva adreça i la talla només per enviar-te la camiseta. Les esborrem 3 mesos després de l'entrega.",
+    es: 'Necesitamos tu dirección y tu talla solo para enviarte la camiseta. Las borramos 3 meses después de la entrega.',
+    en: 'We need your address and size only to send you the t-shirt. We delete them 3 months after delivery.',
+  } as Dict,
+  'redeem_ship.name': {
+    ca: 'Nom i cognoms',
+    es: 'Nombre y apellidos',
+    en: 'Full name',
+  } as Dict,
+  'redeem_ship.address': {
+    ca: 'Adreça postal',
+    es: 'Dirección postal',
+    en: 'Postal address',
+  } as Dict,
+  'redeem_ship.size': {
+    ca: 'Talla',
+    es: 'Talla',
+    en: 'Size',
+  } as Dict,
+  'redeem_ship.phone': {
+    ca: 'Telèfon (opcional)',
+    es: 'Teléfono (opcional)',
+    en: 'Phone (optional)',
+  } as Dict,
+  'redeem_ship.send': {
+    ca: 'Demanar l’enviament',
+    es: 'Pedir el envío',
+    en: 'Request shipping',
+  } as Dict,
+  'redeem_ship.pending': {
+    ca: 'L’enviament queda pendent. El seguiment és a Premis canjeats.',
+    es: 'El envío queda pendiente. El seguimiento está en Premios canjeados.',
+    en: 'Shipping is pending. Track it in Redeemed rewards.',
   } as Dict,
   'demo.back': {
     ca: 'Tornar a la demo',

@@ -85,5 +85,8 @@ export function toRedemption(
     completedAt: out.used_at || out.delivered_at || undefined,
     imageUrl: mapped?.imageUrl ?? null,
     hasImage: mapped?.hasImage ?? false,
+    shipName: out.ship_name?.trim() || undefined,
+    shipAddress: out.ship_address?.trim() || undefined,
+    shipSize: out.ship_size?.trim() || undefined,
   }
 }

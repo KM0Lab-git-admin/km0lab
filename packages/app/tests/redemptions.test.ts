@@ -70,6 +70,35 @@ describe('canjear un premio', () => {
     expect(result.pickupStatus).toBe('en_route')
   })
 
+  it('la samarreta de la demo manda la dirección y no el comercio', async () => {
+    const { calls } = mockApi({
+      'POST /redemptions': {
+        status: 201,
+        json: apiRedemption({
+          flow: 'delivery',
+          status: 'requested',
+          code: null,
+          ship_name: 'Anna',
+          ship_address: 'Carrer 1',
+          ship_size: 'M',
+        }),
+      },
+    })
+
+    await redeemReward(
+      { ...reward, kind: 'product', category: 'merchandising' },
+      { id: 's1' },
+      { name: 'Anna', address: 'Carrer 1', size: 'M' }
+    )
+
+    expect(calls[0]?.body).toEqual({
+      reward_id: 'rw1',
+      ship_name: 'Anna',
+      ship_address: 'Carrer 1',
+      ship_size: 'M',
+    })
+  })
+
   it('un vale no manda comercio aunque se le pase uno', async () => {
     const { calls } = mockApi({
       'POST /redemptions': { status: 201, json: apiRedemption() },

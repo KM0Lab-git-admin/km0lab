@@ -228,6 +228,7 @@ const Premis = () => {
                             kind={reward.kind}
                             imageUrl={reward.imageUrl}
                             points={reward.costPoints}
+                            featured={Boolean(reward.demoOnly)}
                             badge={
                               <span className="rounded-full bg-card px-3 py-1 font-ui text-[10px] font-bold text-km0-blue-800">
                                 {t(
@@ -264,12 +265,15 @@ const Premis = () => {
                               </div>
                             </div>
                             <p className="font-body text-xs text-km0-blue-800/60">
-                              {reward.scope}
+                              {reward.redeemable === false
+                                ? t('rewards.later_town', lang)
+                                : reward.scope}
                             </p>
                             <Button
                               variant="bubblePrimary"
                               disabled={
                                 !available ||
+                                reward.redeemable === false ||
                                 (isAuthed &&
                                   (missing > 0 ||
                                     account.loading ||
@@ -340,8 +344,8 @@ const Premis = () => {
                   currentPoints={points}
                   container={container}
                   onClose={() => setRedeeming(null)}
-                  onConfirmed={(pickupShop) =>
-                    redeemReward(redeeming, pickupShop)
+                  onConfirmed={({ pickupShop, shipping }) =>
+                    redeemReward(redeeming, pickupShop, shipping)
                   }
                 />
               ))}
