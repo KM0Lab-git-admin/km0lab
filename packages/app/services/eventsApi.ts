@@ -90,6 +90,26 @@ function toAbsoluteImage(url?: string | null): string | null {
   return url.startsWith('http') ? url : `${EVENTS_BASE}${url}`
 }
 
+/**
+ * Ancho del cartel en la lista. La tarjeta pinta unos 400 px CSS; 960 cubre
+ * un móvil a 2× (el caso que tumba el navegador) sin ampliar las que ya caben.
+ * El detalle sigue pidiendo el original.
+ */
+export const LIST_POSTER_WIDTH = 960
+
+export function listPosterUrl(url?: string | null): string | null {
+  const absolute = toAbsoluteImage(url)
+  if (!absolute) return null
+  try {
+    const parsed = new URL(absolute)
+    if (!parsed.pathname.includes('/static/images/')) return absolute
+    parsed.searchParams.set('w', String(LIST_POSTER_WIDTH))
+    return parsed.toString()
+  } catch {
+    return absolute
+  }
+}
+
 function adaptListEvent(item: EventsListItem, lang: 'es' | 'ca'): AgendaEvent {
   const pick = (es?: string | null, ca?: string | null) =>
     (lang === 'ca' ? (ca ?? es) : (es ?? ca)) ?? ''
@@ -116,7 +136,7 @@ function adaptListEvent(item: EventsListItem, lang: 'es' | 'ca'): AgendaEvent {
     lugar_nombre: item.lugar ?? null,
     categorias: nombres.length ? nombres : item.categorias,
     tags: item.categorias,
-    url_imagen: toAbsoluteImage(item.imagen_url),
+    url_imagen: listPosterUrl(item.imagen_url),
   }
 }
 

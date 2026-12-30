@@ -24,4 +24,6 @@ export interface ApiReward {
   /** URL absoluta de la imagen; null si el premio no tiene. */
   imageUrl: string | null
   hasImage?: boolean
+  demoOnly?: boolean
+  redeemable?: boolean
 }

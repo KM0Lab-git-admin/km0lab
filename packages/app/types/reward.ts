@@ -31,4 +31,6 @@ export interface Reward {
   stock: number | null
   /** Texto del alcance ("Tots els comerços adherits", "1 comerç"). */
   scope: string
+  demoOnly?: boolean
+  redeemable?: boolean
 }

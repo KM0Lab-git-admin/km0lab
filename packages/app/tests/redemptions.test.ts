@@ -41,6 +41,74 @@ describe('canjear un premio', () => {
     expect(changed).toHaveBeenCalledTimes(1)
   })
 
+  it('un producto con comercio: manda el comercio elegido', async () => {
+    const { calls } = mockApi({
+      'POST /redemptions': {
+        status: 201,
+        json: apiRedemption({
+          flow: 'delivery',
+          status: 'requested',
+          code: null,
+          shop_id: 's1',
+          shop_name: 'Cal Sastre',
+          shop_address: 'Major 4',
+        }),
+      },
+    })
+
+    const result = await redeemReward(
+      { ...reward, kind: 'product', category: 'merchandising' },
+      { id: 's1' }
+    )
+
+    expect(calls[0]?.body).toEqual({ reward_id: 'rw1', shop_id: 's1' })
+    expect(result.pickupShop).toEqual({
+      id: 's1',
+      name: 'Cal Sastre',
+      address: 'Major 4',
+    })
+    expect(result.pickupStatus).toBe('en_route')
+  })
+
+  it('la samarreta de la demo manda la dirección y no el comercio', async () => {
+    const { calls } = mockApi({
+      'POST /redemptions': {
+        status: 201,
+        json: apiRedemption({
+          flow: 'delivery',
+          status: 'requested',
+          code: null,
+          ship_name: 'Anna',
+          ship_address: 'Carrer 1',
+          ship_size: 'M',
+        }),
+      },
+    })
+
+    await redeemReward(
+      { ...reward, kind: 'product', category: 'merchandising' },
+      { id: 's1' },
+      { name: 'Anna', address: 'Carrer 1', size: 'M' }
+    )
+
+    expect(calls[0]?.body).toEqual({
+      reward_id: 'rw1',
+      ship_name: 'Anna',
+      ship_address: 'Carrer 1',
+      ship_size: 'M',
+    })
+  })
+
+  it('un vale no manda comercio aunque se le pase uno', async () => {
+    const { calls } = mockApi({
+      'POST /redemptions': { status: 201, json: apiRedemption() },
+    })
+
+    await redeemReward(reward, { id: 's1' })
+
+    expect(calls[0]?.body).toEqual({ reward_id: 'rw1' })
+  })
+
   it('un producto: no hay código y queda pendiente', async () => {
     mockApi({
       'POST /redemptions': {

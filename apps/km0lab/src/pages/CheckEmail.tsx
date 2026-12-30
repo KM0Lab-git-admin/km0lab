@@ -2,7 +2,8 @@ import {
   clearPendingReward,
   isFixedOtpEmail,
   isPendingScanFresh,
-  otpErrorKey,
+  leaveDemo,
+  otpErrorText,
   readPendingReward,
   requestOtp,
   scannerPathFor,
@@ -25,6 +26,7 @@ import { toast } from 'sonner'
 import type { KeyboardEvent, ClipboardEvent } from 'react'
 
 import BrandedFrame from '@/components/BrandedFrame'
+import LeaveDemoSheet from '@/components/LeaveDemoSheet'
 import { useLang } from '@/contexts/LangContext'
 
 const RESEND_COOLDOWN_SECONDS = 30
@@ -52,6 +54,12 @@ const CheckEmail = () => {
   const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_SECONDS)
   const [resending, setResending] = useState(false)
   const [verifying, setVerifying] = useState(false)
+  const [leaving, setLeaving] = useState<{
+    town: string
+    postalCode: string
+  } | null>(null)
+  const [leaveBusy, setLeaveBusy] = useState(false)
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null)
   const inputsRef = useRef<Array<HTMLInputElement | null>>([])
 
   useEffect(() => {
@@ -71,9 +79,13 @@ const CheckEmail = () => {
   const verify = async (code: string) => {
     if (verifying) return
     setVerifying(true)
-    const { error } = await verifyOtp(email, code)
+    const { error, notice } = await verifyOtp(
+      email,
+      code,
+      state.referralReference
+    )
     if (error) {
-      toast.error(t(otpErrorKey(error.kind), lang))
+      toast.error(otpErrorText(error, lang))
       // Con el código caducado o agotado, lo siguiente es pedir otro: ya.
       if (error.kind === 'expired' || error.kind === 'too_many') setCooldown(0)
       setDigits(Array(CODE_LENGTH).fill(''))
@@ -82,6 +94,24 @@ const CheckEmail = () => {
       return
     }
     toast.success(t('otp.welcome', lang))
+    // La cuenta no cruza sola entre la demostración y un pueblo real.
+    if (notice?.kind === 'account_is_real') {
+      toast.info(
+        t('demo.notice.account_is_real', lang).replace('{town}', notice.town),
+        { duration: 12000 }
+      )
+    }
+    if (notice?.kind === 'confirm_leave_demo') {
+      // Se entró desde un pueblo real con una cuenta de demostración: se
+      // pregunta, y hasta que conteste no se sigue.
+      setLeaving({ town: notice.town, postalCode: notice.postalCode })
+      return
+    }
+    finishLogin()
+  }
+
+  /** Lo que sigue a entrar: a la visita pendiente, a donde iba, o a Inicio. */
+  const finishLogin = () => {
     // El aviso de puntos de bienvenida solo sale si el servidor acaba de
     // abonarlos (un alta). Entrar con una cuenta que ya existía no lo abre.
     const rewarded = readPendingReward() !== null
@@ -100,6 +130,29 @@ const CheckEmail = () => {
           ? '/home?welcome=1'
           : '/home')
     navigate(safeReturnTo, { replace: true })
+  }
+
+  const confirmLeaveDemo = async () => {
+    if (!leaving) return
+    setLeaveBusy(true)
+    const moved = await leaveDemo(leaving.postalCode)
+    setLeaveBusy(false)
+    if (!moved) {
+      toast.error(t('demo.leave.failed', lang))
+      return
+    }
+    toast.info(
+      t('demo.notice.left_demo', lang).replace('{town}', leaving.town),
+      { duration: 12000 }
+    )
+    setLeaving(null)
+    finishLogin()
+  }
+
+  const stayInDemo = () => {
+    // El acceso ya dejó la app donde está la cuenta: en la demostración.
+    setLeaving(null)
+    finishLogin()
   }
 
   const handleChange = (idx: number, value: string) => {
@@ -148,12 +201,9 @@ const CheckEmail = () => {
     setResending(false)
     if (error) {
       toast.error(
-        t(
-          error.kind === 'unknown'
-            ? 'otp.toast_resend_fail'
-            : otpErrorKey(error.kind),
-          lang
-        )
+        error.kind === 'unknown'
+          ? t('otp.toast_resend_fail', lang)
+          : otpErrorText(error, lang)
       )
       return
     }
@@ -165,12 +215,13 @@ const CheckEmail = () => {
     <BrandedFrame
       onBack={() => navigate(-1)}
       backAriaLabel={t('common.back', lang)}
+      frameRef={setFrame}
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="min-h-full flex flex-col items-center justify-center gap-4"
+        className="min-h-0 flex-1 flex flex-col items-center justify-center gap-4"
       >
         <div className="w-14 h-14 rounded-full bg-km0-yellow-500/20 flex items-center justify-center mt-2">
           <Mail className="w-7 h-7 text-km0-blue-700" />
@@ -229,6 +280,15 @@ const CheckEmail = () => {
           {t('otp.footer_hint', lang)}
         </p>
       </motion.div>
+      <LeaveDemoSheet
+        open={leaving !== null}
+        town={leaving?.town ?? ''}
+        busy={leaveBusy}
+        onConfirm={confirmLeaveDemo}
+        onStay={stayInDemo}
+        lang={lang}
+        container={frame}
+      />
     </BrandedFrame>
   )
 }

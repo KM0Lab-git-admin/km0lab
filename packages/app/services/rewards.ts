@@ -25,3 +25,16 @@ export const listPublicRewards = async (
     schema: z.array(rewardOutSchema),
   })
 }
+
+/** Catálogo del vecino con sesión: incluye `redeemable` y el premio de la demo. */
+export const listMyRewards = async (
+  opts: { lang?: string } = {}
+): Promise<RewardOut[]> => {
+  const qs = new URLSearchParams()
+  if (opts.lang) qs.set('lang', opts.lang)
+  const suffix = qs.toString() ? `?${qs}` : ''
+  return apiFetch(`/rewards${suffix}`, {
+    auth: true,
+    schema: z.array(rewardOutSchema),
+  })
+}

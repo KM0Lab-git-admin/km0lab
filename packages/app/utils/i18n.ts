@@ -13,9 +13,130 @@ export type Lang = 'ca' | 'es' | 'en'
 
 export const LANGS: Lang[] = ['ca', 'es', 'en']
 
+/** One localized phrase for interior screen date subtitles. */
+export const formatScreenDate = (date: Date, lang: Lang): string => {
+  const locales: Record<Lang, string> = {
+    ca: 'ca-ES',
+    es: 'es-ES',
+    en: 'en-GB',
+  }
+  const phrase = date
+    .toLocaleDateString(locales[lang], {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    })
+    .replace(',', '')
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1)
+}
+
 type Dict = Record<Lang, string>
 
 const D = {
+  'profile.legal.contact_label': {
+    ca: 'Compartir el meu telèfon de contacte',
+    es: 'Compartir mi teléfono de contacto',
+    en: 'Share my contact phone number',
+  } as Dict,
+  'profile.legal.contact_help': {
+    ca: 'Compartir el meu telèfon amb l’entitat que impulsa el pilot, perquè em pugui trucar per alguna cosa del programa. Ho pots desactivar quan vulguis.',
+    es: 'Compartir mi teléfono con la entidad que impulsa el piloto, para que pueda llamarme por algo del programa. Puedes desactivarlo cuando quieras.',
+    en: 'Share my phone number with the organisation promoting the pilot, so it can call me about the programme. You can turn this off at any time.',
+  } as Dict,
+  'profile.legal.terms': {
+    ca: 'Condicions del pilot',
+    es: 'Condiciones del piloto',
+    en: 'Pilot terms',
+  } as Dict,
+  'profile.legal.privacy': {
+    ca: 'Política de privacitat',
+    es: 'Política de privacidad',
+    en: 'Privacy policy',
+  } as Dict,
+  'profile.legal.delete': {
+    ca: 'Per esborrar el teu compte, escriu a ',
+    es: 'Para borrar tu cuenta, escribe a ',
+    en: 'To delete your account, write to ',
+  } as Dict,
+  'profile.legal.separator': { ca: ' · ', es: ' · ', en: ' · ' } as Dict,
+  'profile.legal.period': { ca: '.', es: '.', en: '.' } as Dict,
+  'legal.conditions.title': {
+    ca: 'Condicions del pilot',
+    es: 'Condiciones del piloto',
+    en: 'Pilot terms',
+  } as Dict,
+  'legal.privacy.title': {
+    ca: 'Política de privacitat',
+    es: 'Política de privacidad',
+    en: 'Privacy policy',
+  } as Dict,
+  'legal.error': {
+    ca: 'No s’ha pogut carregar el document.',
+    es: 'No se ha podido cargar el documento.',
+    en: 'The document could not be loaded.',
+  } as Dict,
+  'legal.empty': {
+    ca: 'Aquest document no té contingut.',
+    es: 'Este documento no tiene contenido.',
+    en: 'This document has no content.',
+  } as Dict,
+  'legal.platform.title': {
+    ca: 'Informació tècnica d’aquest lloc',
+    es: 'Información técnica de este sitio',
+    en: 'Technical information about this site',
+  } as Dict,
+  'legal.platform.analytics_intro': {
+    ca: 'Lovable recull aquestes dades per a nosaltres. La',
+    es: 'Lovable recoge estos datos por nosotros. La',
+    en: 'Lovable collects this data for us.',
+  } as Dict,
+  'legal.platform.lovable_link': {
+    ca: 'política de privacitat de Lovable',
+    es: 'política de privacidad de Lovable',
+    en: 'Lovable’s privacy policy',
+  } as Dict,
+  'legal.platform.analytics_intro_end': {
+    ca: ' explica com les tracta.',
+    es: ' explica cómo las trata.',
+    en: ' explains how it handles it.',
+  } as Dict,
+  'legal.platform.analytics_privacy': {
+    ca: 'La seva analítica no utilitza galetes, no desa res al dispositiu del visitant, no conserva adreces IP i no identifica els visitants.',
+    es: 'Su analítica no utiliza cookies, no guarda nada en el dispositivo del visitante, no conserva direcciones IP y no identifica a los visitantes.',
+    en: 'Its analytics uses no cookies, stores nothing on the visitor’s device, doesn’t keep IP addresses and doesn’t identify visitors.',
+  } as Dict,
+  'legal.platform.analytics_records': {
+    ca: 'Registra les pàgines visitades, la procedència dels visitants, el país, el navegador, el sistema operatiu i el tipus de dispositiu, quant temps hi romanen, la velocitat de càrrega de les pàgines, els errors i els clics.',
+    es: 'Registra las páginas visitadas, la procedencia de los visitantes, su país, navegador, sistema operativo y tipo de dispositivo, cuánto tiempo permanecen, la velocidad de carga de las páginas, los errores y los clics.',
+    en: 'It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors and clicks.',
+  } as Dict,
+  'legal.platform.analytics_clicks': {
+    ca: 'Registrem clics i altres accions de cada visitant, tret que el navegador enviï un senyal Global Privacy Control.',
+    es: 'Registramos clics y otras acciones de cada visitante, salvo que su navegador envíe una señal Global Privacy Control.',
+    en: 'We record clicks and other actions for every visitor, unless their browser sends a Global Privacy Control signal.',
+  } as Dict,
+  'legal.platform.analytics_basic': {
+    ca: 'Comptem estadístiques bàsiques de visita de tots els visitants: pàgines visitades, temps a la pàgina, velocitat i errors. Això no utilitza galetes i no t’identifica.',
+    es: 'Contamos estadísticas básicas de visita de todos los visitantes: páginas visitadas, tiempo en la página, velocidad y errores. Esto no utiliza cookies y no te identifica.',
+    en: 'We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn’t identify you.',
+  } as Dict,
+  'legal.platform.analytics_retention': {
+    ca: 'Les dades detallades es conserven 90 dies i els resums diaris, un any.',
+    es: 'Los datos detallados se conservan 90 días y los resúmenes diarios, un año.',
+    en: 'Detailed data is kept for 90 days and daily summaries for a year.',
+  } as Dict,
+  'legal.platform.hosting_cookie': {
+    ca: 'El nostre proveïdor d’allotjament estableix una galeta estrictament necessària. Garanteix que cada pàgina que carregues provingui de la mateixa versió del lloc. No conté informació sobre tu i caduca en un termini de 7 dies.',
+    es: 'Nuestro proveedor de alojamiento instala una cookie estrictamente necesaria. Garantiza que cada página que cargas proceda de la misma versión del sitio. No contiene información sobre ti y caduca en un plazo de 7 días.',
+    en: 'Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.',
+  } as Dict,
+
+  'merchants.header.title': {
+    ca: 'Comerços',
+    es: 'Comercios',
+    en: 'Shops',
+  } as Dict,
+  'scanner.header.title': { ca: 'Escaneja', es: 'Escanea', en: 'Scan' } as Dict,
   'catalog.error': {
     ca: 'No s’han pogut carregar els premis.',
     es: 'No se han podido cargar los premios.',
@@ -114,6 +235,7 @@ const D = {
   } as Dict,
   'brand.google': { ca: 'Google', es: 'Google', en: 'Google' } as Dict,
   'brand.apple': { ca: 'Apple', es: 'Apple', en: 'Apple' } as Dict,
+  'brand.facebook': { ca: 'Facebook', es: 'Facebook', en: 'Facebook' } as Dict,
   'home.welcome.reason': {
     ca: 'Per registrar-te a KM0 LAB',
     es: 'Por registrarte en KM0 LAB',
@@ -125,24 +247,19 @@ const D = {
     en: 'Create your account',
   } as Dict,
   'account.sheet.points': {
-    ca: 'Aquí veuràs els teus punts i d’on venen.',
-    es: 'Aquí verás tus puntos y de dónde vienen.',
-    en: 'Here you’ll see your points and where they come from.',
+    ca: 'Consulta els teus punts',
+    es: 'Consulta tus puntos',
+    en: 'View your points',
   } as Dict,
   'account.sheet.rewards': {
-    ca: 'Aquí veuràs els premis que has bescanviat.',
-    es: 'Aquí verás los premios que has canjeado.',
-    en: 'Here you’ll see the rewards you’ve redeemed.',
+    ca: 'Consulta els teus bescanvis',
+    es: 'Consulta tus canjes',
+    en: 'View your redemptions',
   } as Dict,
   'account.sheet.profile': {
-    ca: 'Aquí podràs canviar les teves dades, el teu idioma i el teu municipi.',
-    es: 'Aquí podrás cambiar tus datos, tu idioma y tu municipio.',
-    en: 'Here you can change your details, language and town.',
-  } as Dict,
-  'account.sheet.hint': {
-    ca: 'Només necessites un correu. Et portarà uns 30 segons.',
-    es: 'Solo necesitas un correo. Te llevará unos 30 segundos.',
-    en: 'You only need an email. It takes about 30 seconds.',
+    ca: 'Canvia les teves dades',
+    es: 'Cambia tus datos',
+    en: 'Update your details',
   } as Dict,
   'account.sheet.email': {
     ca: 'Correu electrònic',
@@ -158,11 +275,6 @@ const D = {
     ca: 'Ja tinc compte: inicia sessió',
     es: 'Ya tengo cuenta: iniciar sesión',
     en: 'Already have an account? Sign in',
-  } as Dict,
-  'account.sheet.demo': {
-    ca: 'Prototip: no s’envien correus. Fes servir el codi 123456.',
-    es: 'Prototipo: no se envían correos. Usa el código 123456.',
-    en: 'Prototype: no emails are sent. Use code 123456.',
   } as Dict,
   'navigation.main': {
     ca: 'Navegació principal',
@@ -307,30 +419,65 @@ const D = {
     es: 'Cuando el back‑office confirme la entrega, el canje pasará a redimido.',
     en: 'Once the back‑office confirms delivery, the redemption is marked redeemed.',
   } as Dict,
-  'redeem_merch.cta_request': {
-    ca: 'Sol·licitar bescanvi',
-    es: 'Solicitar canje',
-    en: 'Request redemption',
+  'redeem_merch.cta_continue': {
+    ca: 'Continuar',
+    es: 'Continuar',
+    en: 'Continue',
+  } as Dict,
+  'redeem_merch.cta_confirm': {
+    ca: 'Confirmar bescanvi',
+    es: 'Confirmar canje',
+    en: 'Confirm redemption',
+  } as Dict,
+  'redeem_merch.title_pickup': {
+    ca: 'Tria on el recolliràs',
+    es: 'Elige dónde lo recogerás',
+    en: 'Choose where to pick it up',
+  } as Dict,
+  'redeem_merch.pickup_scanned': {
+    ca: 'On ja has escanejat',
+    es: 'Donde ya has escaneado',
+    en: "Where you've already scanned",
+  } as Dict,
+  'redeem_merch.pickup_others': {
+    ca: 'Altres comerços',
+    es: 'Otros comercios',
+    en: 'Other shops',
+  } as Dict,
+  'redeem_merch.pickup_loading': {
+    ca: 'Carregant comerços…',
+    es: 'Cargando comercios…',
+    en: 'Loading shops…',
+  } as Dict,
+  'redeem_merch.pickup_empty': {
+    ca: 'Encara no hi ha comerços on recollir-lo.',
+    es: 'Aún no hay comercios donde recogerlo.',
+    en: 'There are no shops to pick it up from yet.',
+  } as Dict,
+  'redeem_merch.pickup_error': {
+    ca: 'No s’han pogut carregar els comerços.',
+    es: 'No se han podido cargar los comercios.',
+    en: 'The shops could not be loaded.',
   } as Dict,
   'redeem_merch.status_pending': {
-    ca: 'Pendent de lliurament',
-    es: 'Pendiente de entrega',
-    en: 'Pending delivery',
+    ca: 'De camí',
+    es: 'De camino',
+    en: 'On its way',
   } as Dict,
   'redeem_merch.pending_hint': {
-    ca: 'Consulta aquest bescanvi per recollir el teu premi. Quedarà com a redimit quan es confirmi el lliurament.',
-    es: 'Consulta este canje para recoger tu premio. Quedará como redimido cuando se confirme la entrega.',
-    en: 'Check this redemption to collect your prize. It becomes redeemed once delivery is confirmed.',
+    ca: 'Et direm quan sigui a {shop}.',
+    es: 'Te avisaremos cuando esté en {shop}.',
+    en: "We'll let you know when it's at {shop}.",
   } as Dict,
   'redeem_merch.instructions_pickup': {
-    ca: "Acosta't al comerç indicat i presenta el bescanvi al personal per recollir el premi.",
-    es: 'Acércate al comercio indicado y presenta el canje al personal para recoger el premio.',
-    en: 'Visit the indicated shop and present your redemption to the staff to collect your prize.',
+    ca: 'KM0 LAB portarà el premi a {shop}.',
+    es: 'KM0 LAB llevará el premio a {shop}.',
+    en: 'KM0 LAB will take the reward to {shop}.',
   } as Dict,
   'redeem_merch.instructions_confirm': {
-    ca: 'Quan el back‑office validi el lliurament, rebràs la confirmació i el bescanvi quedarà redimit.',
-    es: 'Cuando el back‑office valide la entrega, recibirás la confirmación y el canje quedará redimido.',
-    en: "Once the back‑office validates delivery, you'll get a confirmation and the redemption is marked redeemed.",
+    ca: 'Quan arribi a la tenda, veuràs aquí el codi per ensenyar al personal.',
+    es: 'Cuando llegue a la tienda, verás aquí el código para enseñar al personal.',
+    en: "Once it arrives at the shop, you'll see the code here to show the staff.",
   } as Dict,
 
   // ── Language screen ──────────────────────────────────────
@@ -416,9 +563,9 @@ const D = {
     en: 'Keep earning',
   } as Dict,
   'how_it_works.step4.desc': {
-    ca: 'Aconsegueix més punts participant en esdeveniments, respondent enquestes, completant accions o celebrant moments especials com el teu aniversari.',
-    es: 'Consigue más puntos participando en eventos, respondiendo encuestas, completando acciones o celebrando momentos especiales como tu cumpleaños.',
-    en: 'Earn more points by taking part in events, answering surveys, completing actions or celebrating special moments like your birthday.',
+    ca: 'Aconsegueix més punts escanejant el QR dels comerços adherits i convidant els teus amics.',
+    es: 'Consigue más puntos escaneando el QR de los comercios adheridos e invitando a tus amigos.',
+    en: 'Earn more points by scanning the QR code at participating shops and inviting your friends.',
   } as Dict,
   'how_it_works.step5.title': {
     ca: 'Gaudeix dels teus punts',
@@ -447,7 +594,7 @@ const D = {
     es: 'Maqueta isométrica de una plaza mediterránea con fuente, comercios y ayuntamiento',
     en: 'Isometric model of a Mediterranean square with a fountain, shops and town hall',
   } as Dict,
-  'postal.placeholder': { ca: '08380', es: '08380', en: '08380' } as Dict,
+  'postal.placeholder': { ca: '00000', es: '00000', en: '00000' } as Dict,
   'postal.error_numeric': {
     ca: 'Només es permeten números',
     es: 'Solo se permiten números',
@@ -465,11 +612,6 @@ const D = {
     es: 'Entra o regístrate',
     en: 'Sign in or sign up',
   } as Dict,
-  'login.subtitle': {
-    ca: 'Prototip: entra amb qualsevol correu i el codi 123456.',
-    es: 'Prototipo: entra con cualquier correo y el código 123456.',
-    en: 'Prototype: use any email and code 123456.',
-  } as Dict,
   'login.email_placeholder': {
     ca: 'Correu electrònic',
     es: 'Email',
@@ -481,11 +623,6 @@ const D = {
     es: 'Preparando acceso…',
     en: 'Preparing access…',
   } as Dict,
-  'login.divider': {
-    ca: 'pròximament',
-    es: 'próximamente',
-    en: 'coming soon',
-  } as Dict,
   'login.error_email': {
     ca: 'Introdueix el teu correu.',
     es: 'Introduce tu email.',
@@ -495,6 +632,161 @@ const D = {
     ca: 'Accés de demostració preparat',
     es: 'Acceso de demostración preparado',
     en: 'Demo access ready',
+  } as Dict,
+
+  // ── Access doors (email + social networks) ───────────────
+  'access.email.cta': {
+    ca: 'Continuar amb el correu',
+    es: 'Continuar con el correo',
+    en: 'Continue with email',
+  } as Dict,
+  'access.divider': { ca: 'o', es: 'o', en: 'or' } as Dict,
+  'access.social.continue': {
+    ca: 'Continuar amb {network}',
+    es: 'Continuar con {network}',
+    en: 'Continue with {network}',
+  } as Dict,
+  'access.social.failed': {
+    ca: 'No hem pogut entrar amb {network}. Prova amb una altra forma.',
+    es: 'No hemos podido entrar con {network}. Prueba con otra forma.',
+    en: 'We could not sign you in with {network}. Try another way.',
+  } as Dict,
+  'access.email_request.title': {
+    ca: 'Un darrer pas: escriu el teu correu',
+    es: 'Un último paso: escribe tu correo',
+    en: 'One last step: enter your email',
+  } as Dict,
+  'access.email_request.reason': {
+    ca: '{network} no ens l’ha facilitat.',
+    es: '{network} no nos lo ha facilitado.',
+    en: '{network} did not share it with us.',
+  } as Dict,
+  'access.email_request.back': {
+    ca: 'Tornar',
+    es: 'Volver',
+    en: 'Back',
+  } as Dict,
+  'access.offline': {
+    ca: 'Sense connexió. Comprova la teva xarxa i torna-ho a provar.',
+    es: 'Sin conexión. Comprueba tu red e inténtalo de nuevo.',
+    en: 'No connection. Check your network and try again.',
+  } as Dict,
+  'access.terms.checkbox': {
+    ca: 'Accepto les {terms} i la {privacy}.',
+    es: 'Acepto las {terms} y la {privacy}.',
+    en: 'I accept the {terms} and the {privacy}.',
+  } as Dict,
+  'access.terms.link': {
+    ca: 'condicions del pilot',
+    es: 'condiciones del piloto',
+    en: 'pilot terms',
+  } as Dict,
+  'access.terms.privacy_link': {
+    ca: 'política de privacitat',
+    es: 'política de privacidad',
+    en: 'privacy policy',
+  } as Dict,
+  'access.terms.error': {
+    ca: 'Has d’acceptar les condicions per continuar.',
+    es: 'Tienes que aceptar las condiciones para continuar.',
+    en: 'You need to accept the terms to continue.',
+  } as Dict,
+  'access.email.title': {
+    ca: 'Entra amb el correu',
+    es: 'Entra con el correo',
+    en: 'Sign in with email',
+  } as Dict,
+  'access.email.change': {
+    ca: 'Canviar la forma d’entrar',
+    es: 'Cambiar forma de entrar',
+    en: 'Change sign-in method',
+  } as Dict,
+  'access.email.invalid': {
+    ca: 'Aquest correu no és vàlid. Revisa’l.',
+    es: 'Este correo no es válido. Revísalo.',
+    en: 'This email is not valid. Please check it.',
+  } as Dict,
+  'access.email.send_failed': {
+    ca: 'No hem pogut continuar amb el correu. Torna-ho a provar.',
+    es: 'No hemos podido continuar con el correo. Inténtalo de nuevo.',
+    en: 'We could not continue with your email. Please try again.',
+  } as Dict,
+  'access.email.ip_limited': {
+    ca: 'Massa intents des d’aquesta connexió. Prova-ho més tard o entra amb una xarxa social.',
+    es: 'Demasiados intentos desde esta conexión. Prueba más tarde o entra con una red social.',
+    en: 'Too many attempts from this connection. Try later or sign in with a social network.',
+  } as Dict,
+  'access.methods.title': {
+    ca: 'Formes d’entrar',
+    es: 'Formas de entrar',
+    en: 'Sign-in methods',
+  } as Dict,
+  'access.methods.origin': {
+    ca: 'Vas entrar per primera vegada amb {method}',
+    es: 'Entraste por primera vez con {method}',
+    en: 'You first signed in with {method}',
+  } as Dict,
+  'access.methods.origin_email': {
+    ca: 'el correu',
+    es: 'el correo',
+    en: 'your email',
+  } as Dict,
+  'access.methods.email': { ca: 'Correu', es: 'Correo', en: 'Email' } as Dict,
+  'access.methods.linked_on': {
+    ca: 'Enllaçat el {date}',
+    es: 'Enlazado el {date}',
+    en: 'Linked on {date}',
+  } as Dict,
+  'access.methods.first': {
+    ca: 'Primera vegada',
+    es: 'Primera vez',
+    en: 'First time',
+  } as Dict,
+  'access.methods.add': { ca: 'Afegir', es: 'Añadir', en: 'Add' } as Dict,
+  'access.methods.add_aria': {
+    ca: 'Afegir {network}',
+    es: 'Añadir {network}',
+    en: 'Add {network}',
+  } as Dict,
+  'access.methods.added': {
+    ca: '{network} enllaçat. Ja pots entrar també amb aquesta xarxa.',
+    es: '{network} enlazado. Ya puedes entrar también con esta red.',
+    en: '{network} linked. You can now also sign in with it.',
+  } as Dict,
+  'access.methods.conflict': {
+    ca: 'Aquest compte de {network} ja entra en un altre compte.',
+    es: 'Esta cuenta de {network} ya entra en otra cuenta.',
+    en: 'This {network} account already signs in to another account.',
+  } as Dict,
+  'access.methods.loading': {
+    ca: 'Carregant les formes d’entrar…',
+    es: 'Cargando las formas de entrar…',
+    en: 'Loading sign-in methods…',
+  } as Dict,
+  'access.methods.error': {
+    ca: 'No hem pogut carregar les formes d’entrar.',
+    es: 'No hemos podido cargar las formas de entrar.',
+    en: 'We could not load your sign-in methods.',
+  } as Dict,
+  'access.methods.retry': {
+    ca: 'Tornar-ho a provar',
+    es: 'Reintentar',
+    en: 'Try again',
+  } as Dict,
+  'access.methods.empty': {
+    ca: 'Ara només entres amb el correu.',
+    es: 'Ahora solo entras con el correo.',
+    en: 'Right now you only sign in with email.',
+  } as Dict,
+  'access.methods.sheet_title': {
+    ca: 'Afegir {network}',
+    es: 'Añadir {network}',
+    en: 'Add {network}',
+  } as Dict,
+  'access.methods.sheet_description': {
+    ca: 'Enllaça {network} per entrar també amb aquesta xarxa al teu compte.',
+    es: 'Enlaza {network} para entrar también con esta red en tu cuenta.',
+    en: 'Link {network} to also sign in to your account with it.',
   } as Dict,
 
   // ── Email OTP (plantilla de correo) ──────────────────────
@@ -579,16 +871,6 @@ const D = {
     ca: 'Benvingut/da!',
     es: '¡Bienvenido!',
     en: 'Welcome!',
-  } as Dict,
-  'otp.footer_hint': {
-    ca: 'Fes servir 123456. No s’envia cap correu.',
-    es: 'Usa 123456. No se envía ningún correo.',
-    en: 'Use 123456. No email is sent.',
-  } as Dict,
-  'otp.demo_hint': {
-    ca: "Prototip: encara no s'envien correus. Fes servir el codi 123456.",
-    es: 'Prototipo: aún no se envían correos. Usa el código 123456.',
-    en: "Prototype: emails aren't sent yet. Use the code 123456.",
   } as Dict,
 
   // ── Home ─────────────────────────────────────────────────
@@ -938,57 +1220,15 @@ const D = {
     es: 'No hay acciones disponibles.',
     en: 'No actions available.',
   } as Dict,
-
-  'points.actions.type.birthday': {
-    ca: 'Aniversari',
-    es: 'Aniversario',
-    en: 'Birthday',
-  } as Dict,
   'points.actions.type.signup': {
     ca: "Registre en l'app",
     es: 'Registro en la app',
     en: 'App sign-up',
   } as Dict,
-  'points.actions.type.first_scan': {
-    ca: "Primer escaneig d'un comerç",
-    es: 'Primer escaneo de un comercio',
-    en: 'First shop scan',
-  } as Dict,
   'points.actions.type.scan': {
     ca: "Escaneig d'un comerç",
     es: 'Escaneo de un comercio',
     en: 'Shop scan',
-  } as Dict,
-  'points.actions.type.web_visit': {
-    ca: 'Visita web',
-    es: 'Visita web',
-    en: 'Web visit',
-  } as Dict,
-  'points.actions.type.newsletter': {
-    ca: 'Registre web',
-    es: 'Registro web',
-    en: 'Web sign-up',
-  } as Dict,
-  'points.actions.type.event_signup': {
-    ca: 'Inscripció a esdeveniment',
-    es: 'Inscripción a evento',
-    en: 'Event sign-up',
-  } as Dict,
-  'points.actions.type.survey': {
-    ca: 'Enquesta',
-    es: 'Encuesta',
-    en: 'Survey',
-  } as Dict,
-
-  'points.actions.birthday.title': {
-    ca: 'Perquè avui és el teu aniversari!',
-    es: '¡Porque hoy es tu aniversario!',
-    en: "Because it's your birthday!",
-  } as Dict,
-  'points.actions.birthday.description': {
-    ca: 'Perquè avui és el teu aniversari!',
-    es: '¡Porque hoy es tu aniversario!',
-    en: "Because it's your birthday!",
   } as Dict,
   'points.actions.signup.title': {
     ca: "Primer registre a l'app",
@@ -1000,16 +1240,6 @@ const D = {
     es: 'Los vecinos reciben un impulso inicial al darse de alta.',
     en: 'Neighbours get an initial boost when signing up.',
   } as Dict,
-  'points.actions.first_scan.title': {
-    ca: "Primer escaneig d'un comerç",
-    es: 'Primer escaneo de un comercio',
-    en: 'First shop scan',
-  } as Dict,
-  'points.actions.first_scan.description': {
-    ca: "Bonificació única la primera vegada que el veí escaneja el QR d'un comerç KM0 LAB.",
-    es: 'Bonificación única la primera vez que el vecino escanea el QR de un comercio KM0 LAB.',
-    en: 'One-time bonus the first time a neighbour scans a KM0 LAB shop QR.',
-  } as Dict,
   'points.actions.scan.title': {
     ca: "Escaneig d'un comerç",
     es: 'Escaneo de un comercio',
@@ -1019,46 +1249,6 @@ const D = {
     ca: 'Bonificació en escanejar el QR d’un comerç.',
     es: 'Bonificación al escanear el QR de un comercio.',
     en: 'Bonus for scanning a shop QR code.',
-  } as Dict,
-  'points.actions.web_visit.title': {
-    ca: 'Visita la web de turisme',
-    es: 'Visita la web de turismo',
-    en: 'Visit the tourism website',
-  } as Dict,
-  'points.actions.web_visit.description': {
-    ca: 'Descobreix els punts d’interès del teu municipi.',
-    es: 'Descubre los puntos de interés de tu municipio.',
-    en: 'Discover places of interest in your town.',
-  } as Dict,
-  'points.actions.newsletter.title': {
-    ca: 'Registre al butlletí municipal',
-    es: 'Registro al boletín municipal',
-    en: 'Sign up to the municipal newsletter',
-  } as Dict,
-  'points.actions.newsletter.description': {
-    ca: 'Rep les novetats del teu ajuntament al correu.',
-    es: 'Recibe las novedades de tu ayuntamiento en el correo.',
-    en: 'Get the latest news from your town hall by email.',
-  } as Dict,
-  'points.actions.event_signup.title': {
-    ca: 'Inscripció a la Festa Major',
-    es: 'Inscripción a la Festa Major',
-    en: 'Sign up for the Festa Major',
-  } as Dict,
-  'points.actions.event_signup.description': {
-    ca: 'Inscriu-te a les activitats oficials de la Festa Major.',
-    es: 'Inscríbete a las actividades oficiales de la Festa Major.',
-    en: 'Sign up for official Festa Major activities.',
-  } as Dict,
-  'points.actions.survey.title': {
-    ca: 'Enquesta de satisfacció',
-    es: 'Encuesta de satisfacción',
-    en: 'Satisfaction survey',
-  } as Dict,
-  'points.actions.survey.description': {
-    ca: 'Respon una enquesta breu sobre el programa KM0 LAB.',
-    es: 'Responde una encuesta breve sobre el programa KM0 LAB.',
-    en: 'Answer a short survey about the KM0 LAB programme.',
   } as Dict,
 
   // ── Merchants (Comerços) screen ──────────────────────────
@@ -1535,6 +1725,31 @@ const D = {
     es: 'Comercio / punto de recogida',
     en: 'Shop / pickup point',
   } as Dict,
+  'redemptions.pickup_at': {
+    ca: 'Recollida a {shop}',
+    es: 'Recogida en {shop}',
+    en: 'Pick up at {shop}',
+  } as Dict,
+  'redemptions.pickup.en_route': {
+    ca: 'De camí',
+    es: 'De camino',
+    en: 'On its way',
+  } as Dict,
+  'redemptions.pickup.ready': {
+    ca: 'Ja el pots recollir',
+    es: 'Ya puedes recogerlo',
+    en: 'Ready to pick up',
+  } as Dict,
+  'redemptions.pickup.picked_up': {
+    ca: 'Recollit',
+    es: 'Recogido',
+    en: 'Picked up',
+  } as Dict,
+  'redemptions.pickup.code_pending': {
+    ca: 'El codi apareixerà quan sigui a la tenda.',
+    es: 'El código aparecerá cuando esté en la tienda.',
+    en: "The code will appear once it's at the shop.",
+  } as Dict,
   'redemptions.code': {
     ca: 'Codi de bescanvi',
     es: 'Código de canje',
@@ -1600,16 +1815,6 @@ const D = {
     es: '+34 600 000 000',
     en: '+34 600 000 000',
   } as Dict,
-  'profile.birth_date': {
-    ca: 'Data de naixement',
-    es: 'Fecha de nacimiento',
-    en: 'Birth date',
-  } as Dict,
-  'profile.birth_date_hint': {
-    ca: 'Rebràs {n} punts pel teu aniversari',
-    es: 'Recibirás {n} puntos por tu cumpleaños',
-    en: 'You will receive {n} points on your birthday',
-  } as Dict,
 
   'profile.error_phone': {
     ca: 'Telèfon no vàlid',
@@ -1642,6 +1847,51 @@ const D = {
     ca: 'Tancar sessió',
     es: 'Cerrar sesión',
     en: 'Sign out',
+  } as Dict,
+  'profile.logout_all.label': {
+    ca: 'Tancar sessió a tots els meus dispositius',
+    es: 'Cerrar sesión en todos mis dispositivos',
+    en: 'Sign out of all my devices',
+  } as Dict,
+  'profile.logout_all.title': {
+    ca: 'Tancar sessió a tots els dispositius?',
+    es: '¿Cerrar sesión en todos los dispositivos?',
+    en: 'Sign out of all devices?',
+  } as Dict,
+  'profile.logout_all.description': {
+    ca: 'També es tancarà en aquest. Hauràs de tornar a entrar amb el teu correu o la teva xarxa.',
+    es: 'También se cerrará en este. Tendrás que volver a entrar con tu correo o tu red social.',
+    en: 'You will also be signed out on this device. You will need to sign in again with your email or social network.',
+  } as Dict,
+  'profile.logout_all.cancel': {
+    ca: 'Cancel·lar',
+    es: 'Cancelar',
+    en: 'Cancel',
+  } as Dict,
+  'profile.logout_all.confirm': {
+    ca: 'Tancar-les totes',
+    es: 'Cerrar todas',
+    en: 'Sign out everywhere',
+  } as Dict,
+  'profile.logout_all.loading': {
+    ca: 'Tancant sessions…',
+    es: 'Cerrando sesiones…',
+    en: 'Signing out…',
+  } as Dict,
+  'profile.logout_all.success': {
+    ca: 'Sessió tancada a tots els dispositius',
+    es: 'Sesión cerrada en todos los dispositivos',
+    en: 'Signed out of all devices',
+  } as Dict,
+  'profile.logout_all.error': {
+    ca: 'No s’han pogut tancar les sessions. Torna-ho a provar.',
+    es: 'No se han podido cerrar las sesiones. Inténtalo de nuevo.',
+    en: 'We could not sign out of all devices. Please try again.',
+  } as Dict,
+  'profile.logout_all.retry': {
+    ca: 'Reintentar',
+    es: 'Reintentar',
+    en: 'Retry',
   } as Dict,
   'profile.toast_saved': {
     ca: 'Perfil actualitzat',
@@ -2057,52 +2307,11 @@ const D = {
     es: 'Invita y gana puntos',
     en: 'Invite and earn points',
   } as Dict,
-  'invite.home.description': {
-    ca: 'Comparteix KM0 Lab amb persones i negocis del teu municipi',
-    es: 'Comparte KM0 Lab con personas y negocios de tu municipio',
-    en: 'Share KM0 Lab with people and businesses in your town',
-  } as Dict,
   'invite.home.cta': { ca: 'Invitar', es: 'Invitar', en: 'Invite' } as Dict,
   'invite.home.note': {
     ca: 'Guanyes punts quan completen el registre amb la teva invitació',
     es: 'Ganas puntos cuando completan el registro con tu invitación',
     en: 'You earn points when they complete registration with your invitation',
-  } as Dict,
-  'invite.person.short': { ca: 'Persona', es: 'Persona', en: 'Person' } as Dict,
-  'invite.business.short': {
-    ca: 'Negoci',
-    es: 'Negocio',
-    en: 'Business',
-  } as Dict,
-  'invite.person.title': {
-    ca: 'Invita una persona',
-    es: 'Invitar a una persona',
-    en: 'Invite a person',
-  } as Dict,
-  'invite.person.description': {
-    ca: 'Els rebràs quan es registri amb la teva invitació',
-    es: 'Los recibirás cuando se registre con tu invitación',
-    en: 'You will receive them when they register with your invitation',
-  } as Dict,
-  'invite.business.title': {
-    ca: 'Invita un negoci',
-    es: 'Invitar a un negocio',
-    en: 'Invite a business',
-  } as Dict,
-  'invite.business.description': {
-    ca: "Els rebràs quan completi l'alta del seu negoci",
-    es: 'Los recibirás cuando complete el alta de su negocio',
-    en: 'You will receive them when they complete their business registration',
-  } as Dict,
-  'invite.share.person_title': {
-    ca: 'La teva invitació per a una persona',
-    es: 'Tu invitación para una persona',
-    en: 'Your invitation for a person',
-  } as Dict,
-  'invite.share.business_title': {
-    ca: 'La teva invitació per a un negoci',
-    es: 'Tu invitación para un negocio',
-    en: 'Your invitation for a business',
   } as Dict,
   'invite.share.explanation': {
     ca: 'Aquest enllaç permet saber que la invitació ve de tu',
@@ -2113,11 +2322,6 @@ const D = {
     ca: "Descobreix el que tens a prop amb KM0 Lab: comerços, activitats i premis al teu municipi. Registra't amb la meva invitació: {link}",
     es: 'Descubre lo que tienes cerca con KM0 Lab: comercios, actividades y premios en tu municipio. Regístrate con mi invitación: {link}',
     en: 'Discover what is near you with KM0 Lab: shops, activities and rewards in your town. Sign up with my invitation: {link}',
-  } as Dict,
-  'invite.share.business_text': {
-    ca: "Tens un negoci? Suma't a KM0 Lab i dona a conèixer el teu establiment al municipi. Registra el teu negoci aquí: {link}",
-    es: '¿Tienes un negocio? Súmate a KM0 Lab y da a conocer tu establecimiento en el municipio. Registra tu negocio aquí: {link}',
-    en: 'Do you own a business? Join KM0 Lab and promote your establishment locally. Register your business here: {link}',
   } as Dict,
   'invite.copied': {
     ca: 'Enllaç copiat',
@@ -2158,16 +2362,6 @@ const D = {
     ca: 'Tornar-ho a provar',
     es: 'Reintentar',
     en: 'Try again',
-  } as Dict,
-  'invite.action.description': {
-    ca: 'Convida persones o negocis i guanya punts quan completin el registre',
-    es: 'Invita a personas o negocios y gana puntos cuando completen el registro',
-    en: 'Invite people or businesses and earn points when they complete registration',
-  } as Dict,
-  'invite.action.type': {
-    ca: 'Invitacions',
-    es: 'Invitaciones',
-    en: 'Invitations',
   } as Dict,
   'share.title': {
     ca: 'Comparteix KM0 Lab',
@@ -2211,34 +2405,14 @@ const D = {
     en: 'Sign in or create your account to get your personal link and earn points when someone registers.',
   } as Dict,
   'invite.home.description_authed': {
-    ca: 'Comparteix KM0 Lab amb altres persones i negocis del municipi',
-    es: 'Comparte KM0 Lab con otras personas y negocios del municipio',
-    en: 'Share KM0 Lab with other people and businesses in your town',
+    ca: 'Comparteix KM0 Lab amb els teus amics del municipi',
+    es: 'Comparte KM0 Lab con tus amigos del municipio',
+    en: 'Share KM0 Lab with your friends in town',
   } as Dict,
   'invite.header.subtitle': {
-    ca: 'Tria a qui vols convidar i com vols enviar la invitació',
-    es: 'Elige a quién quieres invitar y cómo quieres enviar la invitación',
-    en: 'Choose who you want to invite and how to send the invitation',
-  } as Dict,
-  'invite.select.person': {
-    ca: 'Una persona',
-    es: 'Una persona',
-    en: 'A person',
-  } as Dict,
-  'invite.select.business': {
-    ca: 'Un negoci',
-    es: 'Un negocio',
-    en: 'A business',
-  } as Dict,
-  'invite.explain.person': {
-    ca: 'Guanyaràs {points} punts quan una persona nova completi el registre amb la teva invitació',
-    es: 'Ganarás {points} puntos cuando una persona nueva complete el registro con tu invitación',
-    en: 'You will earn {points} points when a new person completes registration with your invitation',
-  } as Dict,
-  'invite.explain.business': {
-    ca: "Guanyaràs {points} punts quan un negoci nou completi el formulari d'alta amb la teva invitació",
-    es: 'Ganarás {points} puntos cuando un negocio nuevo complete el formulario de alta con tu invitación',
-    en: 'You will earn {points} points when a new business completes the registration form with your invitation',
+    ca: 'Convida els teus amics i tria com vols enviar la invitació',
+    es: 'Invita a tus amigos y elige cómo enviar la invitación',
+    en: 'Invite your friends and choose how to send the invitation',
   } as Dict,
   'invite.channels.title': {
     ca: 'Com vols enviar la invitació?',
@@ -2417,9 +2591,19 @@ const D = {
     en: 'Phone (optional)',
   } as Dict,
   'business.terms': {
-    ca: "Accepto les condicions d'ús i la política de privacitat",
-    es: 'Acepto las condiciones de uso y la política de privacidad',
-    en: 'I accept the terms of use and privacy policy',
+    ca: 'Accepto les {terms} i la {privacy}',
+    es: 'Acepto las {terms} y la {privacy}',
+    en: 'I accept the {terms} and {privacy}',
+  } as Dict,
+  'business.terms.terms_link': {
+    ca: "condicions d'ús",
+    es: 'condiciones de uso',
+    en: 'terms of use',
+  } as Dict,
+  'business.terms.privacy_link': {
+    ca: 'política de privacitat',
+    es: 'política de privacidad',
+    en: 'privacy policy',
   } as Dict,
   'business.submit': {
     ca: 'Crear el meu negoci',
@@ -2528,31 +2712,10 @@ const D = {
     en: 'Registrations linked to your invitations',
   } as Dict,
   'invites.cta': { ca: 'Invitar', es: 'Invitar', en: 'Invite' } as Dict,
-  'invites.summary.persons': {
-    ca: 'Persones registrades',
-    es: 'Personas registradas',
-    en: 'People registered',
-  } as Dict,
-  'invites.summary.businesses': {
-    ca: 'Negocis registrats',
-    es: 'Negocios registrados',
-    en: 'Businesses registered',
-  } as Dict,
   'invites.summary.points': {
     ca: 'Punts guanyats',
     es: 'Puntos ganados',
     en: 'Points earned',
-  } as Dict,
-  'invites.filter.all': { ca: 'Totes', es: 'Todas', en: 'All' } as Dict,
-  'invites.filter.persons': {
-    ca: 'Persones',
-    es: 'Personas',
-    en: 'People',
-  } as Dict,
-  'invites.filter.businesses': {
-    ca: 'Negocis',
-    es: 'Negocios',
-    en: 'Businesses',
   } as Dict,
   'invites.status.started': {
     ca: 'Registre iniciat',
@@ -2573,11 +2736,6 @@ const D = {
     ca: 'Persona convidada',
     es: 'Persona invitada',
     en: 'Invited person',
-  } as Dict,
-  'invites.row.business': {
-    ca: 'Negoci convidat',
-    es: 'Negocio invitado',
-    en: 'Invited business',
   } as Dict,
   'invites.milestone.started': {
     ca: 'Registre iniciat',
@@ -2624,16 +2782,6 @@ const D = {
     es: 'Compartir un enlace no confirma que se haya enviado ni que alguien se haya registrado.',
     en: 'Sharing a link does not confirm it was sent or that anyone registered.',
   } as Dict,
-  'invites.filter_empty.title': {
-    ca: 'Cap registre amb aquest filtre',
-    es: 'Ningún registro con este filtro',
-    en: 'No registrations with this filter',
-  } as Dict,
-  'invites.filter_empty.description': {
-    ca: 'Prova amb «Totes» per veure tots els registres.',
-    es: 'Prueba con «Todas» para ver todos los registros.',
-    en: 'Try “All” to see every registration.',
-  } as Dict,
   'invites.error.title': {
     ca: 'No hem pogut carregar les teves invitacions',
     es: 'No hemos podido cargar tus invitaciones',
@@ -2648,32 +2796,6 @@ const D = {
     ca: 'Tornar-ho a provar',
     es: 'Reintentar',
     en: 'Try again',
-  } as Dict,
-  'invites.compact.person.one': {
-    ca: '{count} persona registrada',
-    es: '{count} persona registrada',
-    en: '{count} person registered',
-  } as Dict,
-  'invites.compact.person.other': {
-    ca: '{count} persones registrades',
-    es: '{count} personas registradas',
-    en: '{count} people registered',
-  } as Dict,
-  'invites.compact.business.one': {
-    ca: '{count} negoci registrat',
-    es: '{count} negocio registrado',
-    en: '{count} business registered',
-  } as Dict,
-  'invites.compact.business.other': {
-    ca: '{count} negocis registrats',
-    es: '{count} negocios registrados',
-    en: '{count} businesses registered',
-  } as Dict,
-  'invites.compact.and': { ca: 'i', es: 'y', en: 'and' } as Dict,
-  'invites.compact.points': {
-    ca: 'punts guanyats',
-    es: 'puntos ganados',
-    en: 'points earned',
   } as Dict,
   'invites.points.title': {
     ca: 'Punts per invitacions',
@@ -2814,6 +2936,300 @@ const D = {
     es: 'No se ha podido cargar el contenido de {town}',
     en: 'Could not load content from {town}',
   } as Dict,
+
+  'demo.badge': { ca: 'Demostració', es: 'Demostración', en: 'Demo' } as Dict,
+  'demo.title': {
+    ca: 'Tria què vols provar',
+    es: 'Elige qué quieres probar',
+    en: 'Choose what to try',
+  } as Dict,
+  'demo.help': {
+    ca: "Escull una població o agrupació per veure l'app de demostració amb el seu contingut.",
+    es: 'Escoge una población o agrupación para ver la app de demostración con su contenido.',
+    en: 'Pick a town or group of towns to try the demo app with its content.',
+  } as Dict,
+  'demo.enter': { ca: 'Entrar', es: 'Entrar', en: 'Enter' } as Dict,
+  'demo.account_warning': {
+    ca: 'Has entrat amb un compte de {poble}. Per provar la demostració, tanca la sessió i entra amb un altre correu.',
+    es: 'Has entrado con una cuenta de {poble}. Para probar la demostración, cierra la sesión y entra con otro correo.',
+    en: 'You signed in with a {poble} account. To try the demo, sign out and sign in with a different email.',
+  } as Dict,
+  'demo.empty': {
+    ca: 'Ara mateix no hi ha cap població per provar.',
+    es: 'Ahora mismo no hay ninguna población para probar.',
+    en: 'There are no towns to try right now.',
+  } as Dict,
+  'demo.back': { ca: 'Tornar', es: 'Volver', en: 'Back' } as Dict,
+  'demo.error': {
+    ca: 'No hem pogut carregar les poblacions.',
+    es: 'No hemos podido cargar las poblaciones.',
+    en: "We couldn't load the towns.",
+  } as Dict,
+  'demo.loading': {
+    ca: 'Carregant poblacions…',
+    es: 'Cargando poblaciones…',
+    en: 'Loading towns…',
+  } as Dict,
+  'demo.retry': { ca: 'Reintentar', es: 'Reintentar', en: 'Retry' } as Dict,
+  // ── Invite a friend (pilot) ───────────────────────────────
+  'invite.friend.badge': {
+    ca: '+{points} punts per amic',
+    es: '+{points} puntos por amigo',
+    en: '+{points} points per friend',
+  } as Dict,
+  'invite.friend.progress': {
+    ca: 'Els teus amics premiats: {count} de {limit}',
+    es: 'Tus amigos premiados: {count} de {limit}',
+    en: 'Friends rewarded: {count} of {limit}',
+  } as Dict,
+  'invite.friend.in_progress.one': {
+    ca: '{count} amic amb el registre en curs',
+    es: '{count} amigo con el registro en curso',
+    en: '{count} friend still signing up',
+  } as Dict,
+  'invite.friend.in_progress.other': {
+    ca: '{count} amics amb el registre en curs',
+    es: '{count} amigos con el registro en curso',
+    en: '{count} friends still signing up',
+  } as Dict,
+  'invite.friend.limit_reached.one': {
+    ca: 'Has arribat al màxim de {limit} amic premiat',
+    es: 'Has llegado al máximo de {limit} amigo premiado',
+    en: 'You have reached the limit of {limit} rewarded friend',
+  } as Dict,
+  'invite.friend.limit_reached.other': {
+    ca: 'Has arribat al màxim de {limit} amics premiats',
+    es: 'Has llegado al máximo de {limit} amigos premiados',
+    en: 'You have reached the limit of {limit} rewarded friends',
+  } as Dict,
+  'invite.friend.limit_reached_note': {
+    ca: 'Pots continuar compartint l’app, però els nous amics ja no sumen punts.',
+    es: 'Puedes seguir compartiendo la App, pero los nuevos amigos ya no suman puntos.',
+    en: 'You can keep sharing the app, but new friends no longer earn points.',
+  } as Dict,
+  'invite.friend.no_points': {
+    ca: 'Pots compartir l’app amb els teus amics, però amb la teva invitació ja no es guanyen punts per convidar.',
+    es: 'Puedes compartir la App con tus amigos, pero con tu invitación ya no se ganan puntos por invitar.',
+    en: 'You can share the app with friends, but with your invitation inviting no longer earns points.',
+  } as Dict,
+  'invite.friend.how.one': {
+    ca: 'Guanyes {points} punts per cada amic que completi el registre, fins a {limit} amic. Els punts arriben quan el teu amic acaba de registrar-se, no en compartir l’enllaç.',
+    es: 'Ganas {points} puntos por cada amigo que complete su registro, hasta {limit} amigo. Los puntos llegan cuando tu amigo termina de registrarse, no al compartir el enlace.',
+    en: 'You earn {points} points for each friend who completes sign-up, up to {limit} friend. Points arrive when your friend finishes signing up, not when you share the link.',
+  } as Dict,
+  'invite.friend.how.other': {
+    ca: 'Guanyes {points} punts per cada amic que completi el registre, fins a {limit} amics. Els punts arriben quan el teu amic acaba de registrar-se, no en compartir l’enllaç.',
+    es: 'Ganas {points} puntos por cada amigo que complete su registro, hasta {limit} amigos. Los puntos llegan cuando tu amigo termina de registrarse, no al compartir el enlace.',
+    en: 'You earn {points} points for each friend who completes sign-up, up to {limit} friends. Points arrive when your friend finishes signing up, not when you share the link.',
+  } as Dict,
+  'invite.code.title': {
+    ca: 'El teu codi',
+    es: 'Tu código',
+    en: 'Your code',
+  } as Dict,
+  'invite.code.copy': { ca: 'Copiar', es: 'Copiar', en: 'Copy' } as Dict,
+  'invite.code.copied': {
+    ca: 'Codi copiat',
+    es: 'Código copiado',
+    en: 'Code copied',
+  } as Dict,
+  'invite.code.copy_failed': {
+    ca: 'No s’ha pogut copiar. Selecciona el codi i copia’l manualment.',
+    es: 'No se ha podido copiar. Selecciona el código y cópialo manualmente.',
+    en: 'Could not copy. Select the code and copy it manually.',
+  } as Dict,
+  'invite.code.help': {
+    ca: 'Si el teu amic no arriba per l’enllaç, que escrigui aquest codi en registrar-se.',
+    es: 'Si tu amigo no llega por el enlace, que escriba este código al registrarse.',
+    en: 'If your friend doesn’t arrive through the link, they can type this code when signing up.',
+  } as Dict,
+  'invites.summary.friends': {
+    ca: 'Amics premiats',
+    es: 'Amigos premiados',
+    en: 'Friends rewarded',
+  } as Dict,
+  'invites.summary.pending': {
+    ca: 'Punts pendents',
+    es: 'Puntos pendientes',
+    en: 'Pending points',
+  } as Dict,
+  'invites.summary.of_limit': {
+    ca: '{count} de {limit}',
+    es: '{count} de {limit}',
+    en: '{count} of {limit}',
+  } as Dict,
+  'invites.compact.friends.one': {
+    ca: '{count} de {limit} amic premiat',
+    es: '{count} de {limit} amigo premiado',
+    en: '{count} of {limit} friend rewarded',
+  } as Dict,
+  'invites.compact.friends.other': {
+    ca: '{count} de {limit} amics premiats',
+    es: '{count} de {limit} amigos premiados',
+    en: '{count} of {limit} friends rewarded',
+  } as Dict,
+  'invites.compact.points_only': {
+    ca: '{points} punts',
+    es: '{points} puntos',
+    en: '{points} points',
+  } as Dict,
+  'points.actions.type.invite_friend': {
+    ca: 'Invitació',
+    es: 'Invitación',
+    en: 'Invitation',
+  } as Dict,
+  'points.actions.invite_friend.title': {
+    ca: 'Convida un amic',
+    es: 'Invita a un amigo',
+    en: 'Invite a friend',
+  } as Dict,
+  'points.actions.invite_friend.description': {
+    ca: 'Guanyes punts quan el teu amic completa el registre.',
+    es: 'Ganas puntos cuando tu amigo completa su registro.',
+    en: 'You earn points when your friend completes sign-up.',
+  } as Dict,
+  'points.actions.invite_friend.progress': {
+    ca: '{count} de {limit}',
+    es: '{count} de {limit}',
+    en: '{count} of {limit}',
+  } as Dict,
+  'points.actions.invite_friend.no_points': {
+    ca: 'No suma punts en el teu cas',
+    es: 'No suma puntos en tu caso',
+    en: 'Doesn’t earn points in your case',
+  } as Dict,
+  'pilot.full.title': {
+    ca: 'El pilot està complet',
+    es: 'El piloto está completo',
+    en: 'The pilot is full',
+  } as Dict,
+  'pilot.full.description': {
+    ca: 'Ara mateix no admetem més comptes. Pots seguir mirant l’app sense compte.',
+    es: 'Ahora mismo no admitimos más cuentas. Puedes seguir mirando la App sin cuenta.',
+    en: 'We’re not accepting more accounts right now. You can keep browsing the app without an account.',
+  } as Dict,
+  'pilot.full.explore': {
+    ca: 'Explorar l’app',
+    es: 'Explorar la App',
+    en: 'Explore the app',
+  } as Dict,
+  'login.invite.toggle': {
+    ca: 'T’ha convidat algú? (opcional)',
+    es: '¿Te ha invitado alguien? (opcional)',
+    en: 'Did someone invite you? (optional)',
+  } as Dict,
+  'login.invite.label': {
+    ca: 'Codi d’invitació',
+    es: 'Código de invitación',
+    en: 'Invitation code',
+  } as Dict,
+  'demo.video.title': {
+    ca: 'Com funciona la demo',
+    es: 'Cómo funciona la demo',
+    en: 'How the demo works',
+  } as Dict,
+  'demo.video.play': {
+    ca: 'Reproduir el vídeo',
+    es: 'Reproducir el vídeo',
+    en: 'Play the video',
+  } as Dict,
+  'demo.video.duration': { ca: '0:25', es: '0:25', en: '0:25' } as Dict,
+  'demo.video.step1': {
+    ca: "Registra't",
+    es: 'Regístrate',
+    en: 'Sign up',
+  } as Dict,
+  'demo.video.step2': {
+    ca: 'Escaneja els 10 QR',
+    es: 'Escanea los 10 QR',
+    en: 'Scan the 10 QR codes',
+  } as Dict,
+  'demo.video.step3': {
+    ca: 'Mira els teus punts',
+    es: 'Mira tus puntos',
+    en: 'See your points',
+  } as Dict,
+  'demo.video.start': { ca: 'Començar', es: 'Empezar', en: 'Start' } as Dict,
+  'demo.video.skip': { ca: 'Saltar', es: 'Saltar', en: 'Skip' } as Dict,
+  'demo.video.replay': {
+    ca: 'Tornar a veure el vídeo',
+    es: 'Volver a ver el vídeo',
+    en: 'Watch the video again',
+  } as Dict,
+  'demo.qr.title': {
+    ca: 'QR de demostració',
+    es: 'QR de demostración',
+    en: 'Demo QR codes',
+  } as Dict,
+  'demo.qr.progress': {
+    ca: '{count} de {total}',
+    es: '{count} de {total}',
+    en: '{count} of {total}',
+  } as Dict,
+  'demo.qr.scan': { ca: 'Escanejar', es: 'Escanear', en: 'Scan' } as Dict,
+  'demo.qr.show': { ca: 'Veure el QR', es: 'Ver el QR', en: 'View QR' } as Dict,
+  'demo.qr.scanned': {
+    ca: 'Escanejat',
+    es: 'Escaneado',
+    en: 'Scanned',
+  } as Dict,
+  'demo.qr.sheet_hint': {
+    ca: "Escaneja'l amb un altre mòbil i guanya punts",
+    es: 'Escanéalo con otro móvil y gana puntos',
+    en: 'Scan it with another phone and earn points',
+  } as Dict,
+  'demo.qr.guest': {
+    ca: "Registra't per escanejar",
+    es: 'Regístrate para escanear',
+    en: 'Sign up to scan',
+  } as Dict,
+  'demo.qr.create_account': {
+    ca: 'Crear compte',
+    es: 'Crear cuenta',
+    en: 'Create account',
+  } as Dict,
+  'demo.qr.error': {
+    ca: 'No hem pogut carregar els comerços de la demo.',
+    es: 'No hemos podido cargar los comercios de la demo.',
+    en: "We couldn't load the demo businesses.",
+  } as Dict,
+  'demo.qr.scan_error': {
+    ca: "No s'ha pogut escanejar. Torna-ho a provar.",
+    es: 'No se ha podido escanear. Vuelve a intentarlo.',
+    en: "Couldn't scan. Please try again.",
+  } as Dict,
+  'demo.qr.kind.shop': { ca: 'Comerç', es: 'Comercio', en: 'Shop' } as Dict,
+  'demo.qr.kind.service': {
+    ca: 'Servei',
+    es: 'Servicio',
+    en: 'Service',
+  } as Dict,
+  'demo.qr.category.alimentacio': {
+    ca: 'Alimentació',
+    es: 'Alimentación',
+    en: 'Food',
+  } as Dict,
+  'demo.qr.category.cultura': {
+    ca: 'Cultura i lleure',
+    es: 'Cultura y ocio',
+    en: 'Culture and leisure',
+  } as Dict,
+  'demo.qr.category.moda': { ca: 'Moda', es: 'Moda', en: 'Fashion' } as Dict,
+  'demo.qr.category.restauracio': {
+    ca: 'Restauració',
+    es: 'Restauración',
+    en: 'Food & drink',
+  } as Dict,
+  'demo.qr.category.salut': {
+    ca: 'Salut i bellesa',
+    es: 'Salud y belleza',
+    en: 'Health and beauty',
+  } as Dict,
+  'demo.qr.category.serveis': {
+    ca: 'Serveis',
+    es: 'Servicios',
+    en: 'Services',
+  } as Dict,
 } as const
 
 export type TKey = keyof typeof D
@@ -2822,6 +3238,20 @@ export const t = (key: TKey, lang: Lang): string => {
   const entry = D[key]
   return entry?.[lang] ?? entry?.es ?? String(key)
 }
+
+/** Brand name of a sign-in network, for `{network}` placeholders. */
+export const networkName = (
+  provider: 'google' | 'facebook' | 'apple',
+  lang: Lang
+): string =>
+  t(
+    provider === 'google'
+      ? 'brand.google'
+      : provider === 'facebook'
+        ? 'brand.facebook'
+        : 'brand.apple',
+    lang
+  )
 
 /** Translate and replace `{name}` placeholders. */
 export const tf = (

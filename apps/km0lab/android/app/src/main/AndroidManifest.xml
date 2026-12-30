@@ -28,8 +28,12 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:scheme="https"
-                    android:host="app.uat.km0lab.com"
+                    android:host="app.km0lab.com"
                     android:pathPrefix="/i" />
+                <data
+                    android:scheme="https"
+                    android:host="app.km0lab.com"
+                    android:pathPrefix="/scan" />
             </intent-filter>
 
         </activity>

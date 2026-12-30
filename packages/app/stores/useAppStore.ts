@@ -18,6 +18,7 @@ import { createJSONStorage, persist } from 'zustand/middleware'
 import { persistentStorage } from '../services/storage'
 import { LANGS, type Lang } from '../utils/i18n'
 
+import type { TownChoice } from '../types/territory'
 import type { PendingScan } from '../utils/pendingScan'
 
 export interface AppUser {
@@ -38,8 +39,11 @@ export interface AppProfile {
   email: string | null
   /** Solo local: km0lab-api todavía no expone teléfono. */
   phone: string | null
-  /** Solo local (ISO `YYYY-MM-DD`): km0lab-api todavía no expone fecha de nacimiento. */
-  birth_date: string | null
+  /**
+   * Compartir el teléfono con la entidad del piloto (desactivado por
+   * defecto). La fecha de nacimiento ya no se pide (Legal, 28-11-2026).
+   */
+  contact_shared: boolean
   postal_code: string | null
   town: string | null
   avatar_url: string | null
@@ -74,6 +78,16 @@ interface AppState {
 
   notificationsLastSeenAt: string | null
 
+  /**
+   * Demostración: la población o agrupación elegida en la lista que se
+   * abre al teclear 00000, o null fuera de la demostración.
+   */
+  showcaseChoice: TownChoice | null
+  /** Dentro de una agrupación, la población que se toma como «mi pueblo». */
+  showcaseHomeTownId: string | null
+  /** Hay demostración en curso: el marco enseña la marca «Demostració». */
+  isShowcase: boolean
+
   setLang: (l: Lang) => void
   /** Elige idioma y marca la elección explícita (flujo inicial). */
   chooseLang: (l: Lang) => void
@@ -91,6 +105,8 @@ interface AppState {
   getProfile: (userId: string) => AppProfile | null
 
   markNotificationsSeen: () => void
+  /** Entra en la demostración con esa elección, o sale de ella con null. */
+  setShowcase: (choice: TownChoice | null, homeTownId?: string | null) => void
 
   /** Cierra sesión autenticada (mantiene lang/CP locales). */
   signOut: () => void
@@ -103,7 +119,7 @@ const emptyProfile = (email: string | null = null): AppProfile => ({
   last_name: null,
   email,
   phone: null,
-  birth_date: null,
+  contact_shared: false,
   postal_code: null,
   town: null,
   avatar_url: null,
@@ -133,6 +149,9 @@ export const useAppStore = create<AppState>()(
       pendingInvite: null,
       pendingScan: null,
       notificationsLastSeenAt: null,
+      showcaseChoice: null,
+      showcaseHomeTownId: null,
+      isShowcase: false,
 
       setLang: (l) => {
         if (!(LANGS as string[]).includes(l)) return
@@ -186,6 +205,13 @@ export const useAppStore = create<AppState>()(
       markNotificationsSeen: () =>
         set({ notificationsLastSeenAt: new Date().toISOString() }),
 
+      setShowcase: (choice, homeTownId = null) =>
+        set({
+          showcaseChoice: choice,
+          showcaseHomeTownId: choice ? homeTownId : null,
+          isShowcase: choice !== null,
+        }),
+
       signOut: () => set({ session: null, token: null, pendingOtp: null }),
 
       clearLocalSetup: () => {
@@ -202,6 +228,9 @@ export const useAppStore = create<AppState>()(
           postalCode: null,
           town: null,
           notificationsLastSeenAt: null,
+          showcaseChoice: null,
+          showcaseHomeTownId: null,
+          isShowcase: false,
         })
       },
     }),
@@ -221,6 +250,9 @@ export const useAppStore = create<AppState>()(
         // Sobrevive a salir a por el correo del código y volver.
         pendingScan: s.pendingScan,
         notificationsLastSeenAt: s.notificationsLastSeenAt,
+        showcaseChoice: s.showcaseChoice,
+        showcaseHomeTownId: s.showcaseHomeTownId,
+        isShowcase: s.isShowcase,
       }),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Record<string, unknown>
@@ -235,9 +267,29 @@ export const useAppStore = create<AppState>()(
           current.pendingScan ??
           (p.pendingScan as typeof current.pendingScan) ??
           null
+        // Los perfiles guardados antes traen la fecha de nacimiento, que ya
+        // no se pide: se deja fuera, y el teléfono compartido es un sí o no.
+        const savedProfiles = (p.profiles ?? {}) as Record<
+          string,
+          Partial<AppProfile> & { birth_date?: unknown }
+        >
+        const profiles = Object.fromEntries(
+          Object.entries(savedProfiles).map(([id, saved]) => {
+            const { birth_date: _dropped, ...rest } = saved
+            return [
+              id,
+              {
+                ...emptyProfile(),
+                ...rest,
+                contact_shared: rest.contact_shared === true,
+              },
+            ]
+          })
+        )
         return {
           ...current,
           ...p,
+          profiles,
           pendingInvite: pending,
           pendingScan,
         }

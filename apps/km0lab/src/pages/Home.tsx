@@ -8,18 +8,23 @@ import {
   t,
   usePreviewState,
   getContentPath,
+  useAppStore,
   useFeaturedPromos,
   usePublicRewards,
   useInviteSummary,
   useSetHomeTown,
   useTerritory,
   useScopeNews,
+  useDemoQrShops,
+  tf,
+  type TKey,
 } from '@km0lab/app'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import type { HomeScopeProps } from '@/components/HomeContent'
 
+import DemoQrHomeCard from '@/components/DemoQrHomeCard'
 import HomeContent from '@/components/HomeContent'
 import { type HomeModule, type HomeModuleId } from '@/components/HomeModules'
 import NotificationsOverlay from '@/components/NotificationsOverlay'
@@ -27,6 +32,14 @@ import PointsRewardOverlay from '@/components/PointsRewardOverlay'
 import TownPickerSheet from '@/components/TownPickerSheet'
 import { useLang } from '@/contexts/LangContext'
 import { INITIAL_MODULES, type HomeModuleSeed } from '@/data/homeModules'
+
+const DEMO_NEXT: Record<string, TKey> = {
+  register: 'demo.step.register',
+  scan: 'demo.step.scan',
+  share_friend: 'demo.step.friend',
+  share_shop: 'demo.step.shop',
+  survey: 'demo.step.survey',
+}
 
 type HomeProps = {
   /** Forzar estado para previews (`/home-registered`, `/home-no-registrado`). */
@@ -49,7 +62,9 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
   const { summary: invitationSummary } = useInviteSummary()
   const { town: cityName } = useLocationContext()
   const { lang } = useLang()
+  const isShowcase = useAppStore((s) => s.isShowcase)
   const navigate = useNavigate()
+  const demoQr = useDemoQrShops()
   const preview = usePreviewState(false, false, false)
   const contentPath = (path: string) =>
     getContentPath(path, preview.isSample ? 'sample' : 'live')
@@ -206,6 +221,23 @@ const Home = ({ forceAuthState }: HomeProps = {}) => {
     onRetryContent: reloadContent,
     cityName,
     townArtSrc: territory.loading ? null : territory.homeTown?.artUrl,
+    showcaseBadge: isShowcase,
+    demoCard:
+      isShowcase && demoQr.data ? (
+        <DemoQrHomeCard
+          scanned={demoQr.data.scannedCount}
+          total={demoQr.data.total}
+          lang={lang}
+          caption={
+            demoQr.nextStep
+              ? tf('demo.complete.now', lang, {
+                  step: t(DEMO_NEXT[demoQr.nextStep], lang),
+                })
+              : undefined
+          }
+          onOpen={() => navigate('/demo-qr')}
+        />
+      ) : null,
     hasAlerts: hasUnread,
     onToggleAlerts: openNotifications,
     greeting,

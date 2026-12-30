@@ -56,6 +56,8 @@ const userSchemaRaw = z.object({
   phone: z.string().nullable().optional(),
   birth_date: z.string().nullable().optional(),
   contact_shared: z.boolean().optional(),
+  /** Versión de las condiciones que aceptó; null si ninguna. */
+  terms_version: z.string().nullable().optional(),
   is_fake: z.boolean().optional(),
   created_at: z.string(),
 })
@@ -101,6 +103,7 @@ export const pointsHistoryItemSchema = z.object({
   description: z.string().nullable().optional(),
   title: z.string().nullable().optional(),
   shop_name: z.string().nullable().optional(),
+  shop_id: z.string().nullable().optional(),
   reward_name: z.string().nullable().optional(),
   ref_id: z.string().nullable().optional(),
   created_at: z.string(),
@@ -127,6 +130,8 @@ export const pointActionOutSchema = z.object({
   url: z.string().nullable().optional(),
   event_id: z.string().nullable().optional(),
   cooldown_days: z.number().nullable().optional(),
+  /** En «invitar a un vecino»: a cuántos amigos se premia (null = sin tope). */
+  per_user_limit: z.number().nullable().optional(),
 })
 export type PointActionOut = z.infer<typeof pointActionOutSchema>
 
@@ -144,6 +149,8 @@ export const rewardOutSchema = z.object({
   conditions: z.string().nullable().optional(),
   status: z.string(),
   shop_ids: z.array(z.string()).default([]),
+  demo_only: z.boolean().optional().default(false),
+  redeemable: z.boolean().optional().default(true),
 })
 export type RewardOut = z.infer<typeof rewardOutSchema>
 
@@ -187,9 +194,10 @@ export const shopOutSchema = z.object({
   website: z.string().nullable().optional(),
   description: z.string().nullable().optional(),
   visit_points: z.number().optional(),
-  // El código de escaneo ya no llega en las lecturas de vecinos (va a
-  // null); `has_qr` dice si el comercio tiene QR.
+  // En un comercio real el código llega a null. En la demo pública,
+  // `scan_url` es la dirección de escaneo de los tres comercios.
   qr_code: z.string().nullable().optional(),
+  scan_url: z.string().nullable().optional(),
   has_qr: z.boolean().optional(),
   opening_hours: z
     .object({
@@ -296,10 +304,16 @@ export const redemptionOutSchema = z.object({
   code: z.string().nullable().optional(),
   amount: z.string().nullable().optional(),
   shop_id: z.string().nullable().optional(),
+  shop_name: z.string().nullable().optional(),
+  shop_address: z.string().nullable().optional(),
   used_at: z.string().nullable().optional(),
   amount_applied: z.string().nullable().optional(),
   payment_id: z.string().nullable().optional(),
   delivered_at: z.string().nullable().optional(),
+  ship_name: z.string().nullable().optional(),
+  ship_address: z.string().nullable().optional(),
+  ship_size: z.string().nullable().optional(),
+  ship_phone: z.string().nullable().optional(),
   requested_at: z.string(),
   is_fake: z.boolean().default(false),
   events: z.array(redemptionEventOutSchema).default([]),
@@ -339,7 +353,15 @@ function detailOf(json: unknown): unknown {
 
 /** JWT rejected or missing: drop the stale session so the UI becomes guest. */
 function isLostSession(status: number, json: unknown): boolean {
-  if (status === 401) return true
+  if (status === 401) {
+    const detail = detailOf(json)
+    const code =
+      detail && typeof detail === 'object'
+        ? (detail as { code?: unknown }).code
+        : undefined
+    // `provider_failed`: la red no confirmó quién es; la sesión sigue.
+    return code !== 'provider_failed'
+  }
   return status === 403 && errorMessage(json, status) === 'Not authenticated'
 }
 

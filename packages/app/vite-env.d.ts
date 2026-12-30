@@ -12,8 +12,14 @@ interface ImportMetaEnv {
   readonly VITE_PUBLIC_APP_URL: string
   readonly VITE_ANDROID_STORE_URL: string
   readonly VITE_IOS_STORE_URL?: string
+  readonly VITE_DEMO_VIDEO_URL?: string
 }
 
 interface ImportMeta {
   readonly env: ImportMetaEnv
+  /** Carga perezosa de ficheros (Vite y Vitest); la usan los textos legales. */
+  glob<T>(
+    pattern: string,
+    options: { query: string; import: string }
+  ): Record<string, () => Promise<T>>
 }

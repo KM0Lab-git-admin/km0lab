@@ -70,5 +70,7 @@ export function toReward(out: RewardOut, lang: Lang): Reward {
     scope,
     hasImage: out.has_image,
     imageUrl: out.has_image ? resolveMediaUrl(out.image_url) : null,
+    demoOnly: Boolean(out.demo_only),
+    redeemable: out.redeemable !== false,
   }
 }

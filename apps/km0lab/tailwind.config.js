@@ -144,6 +144,9 @@ export default {
       aspectRatio: {
         'hero-cover': '16 / 10',
       },
+      height: {
+        'home-logo': '22.5px',
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',

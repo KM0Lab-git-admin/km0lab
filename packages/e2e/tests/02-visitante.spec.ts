@@ -72,7 +72,7 @@ test.describe('Visitante en un municipio real @lectura', () => {
     await app.start(realPostalCode, town.name)
 
     await app.quickAccess('module.comerc')
-    await expect(app.heading('merchants.title')).toBeVisible()
+    await expect(app.heading('merchants.header.title')).toBeVisible()
     await expect(app.text('merchants.error.title')).toHaveCount(0)
     await expect(app.page.getByRole('article')).toHaveCount(shops.length)
 

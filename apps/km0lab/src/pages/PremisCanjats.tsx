@@ -1,15 +1,20 @@
-import type { Redemption, RedemptionStatus } from '@km0lab/app'
 import {
+  canShowRedemptionCode,
   isPendingRedemption,
+  isPhysicalRedemption,
   useAccount,
   usePreviewState,
   useDragScroll,
   useAuth,
   t,
   type Lang,
+  PickupStatus,
+  Redemption,
+  RedemptionStatus,
 } from '@km0lab/app'
-import { Button } from '@km0lab/ui'
 import { motion } from 'framer-motion'
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   Gift,
   PackageCheck,
@@ -18,16 +23,18 @@ import {
   CheckCircle2,
   Copy,
   Check,
+  Truck,
   type LucideIcon,
 } from 'lucide-react'
-import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 
 import BottomTabs from '@/components/AccountBottomTabs'
 import FilterChip from '@/components/FilterChip'
 import RewardCardFrame from '@/components/RewardCardFrame'
 import ScreenHeader from '@/components/ScreenHeader'
+
+import { Button } from '@km0lab/ui'
+
 import ScreenStatus from '@/components/ScreenStatus'
 import { useLang } from '@/contexts/LangContext'
 import { cn } from '@/lib/utils'
@@ -58,6 +65,27 @@ const STATUS_META: Record<
     labelKey: 'redemptions.status.expired',
     cls: 'bg-km0-coral-100 text-km0-coral-500',
     Icon: AlertCircle,
+  },
+}
+
+const PICKUP_STATUS_META: Record<
+  PickupStatus,
+  { labelKey: Parameters<typeof t>[0]; cls: string; Icon: LucideIcon }
+> = {
+  en_route: {
+    labelKey: 'redemptions.pickup.en_route',
+    cls: 'bg-km0-yellow-100 text-km0-blue-800',
+    Icon: Truck,
+  },
+  ready_for_pickup: {
+    labelKey: 'redemptions.pickup.ready',
+    cls: 'bg-km0-teal-100 text-km0-teal-700',
+    Icon: PackageCheck,
+  },
+  picked_up: {
+    labelKey: 'redemptions.pickup.picked_up',
+    cls: 'bg-km0-blue-100 text-km0-blue-800',
+    Icon: CheckCircle2,
   },
 }
 
@@ -95,10 +123,15 @@ const RedemptionCard = ({
   const { lang } = useLang()
   const [copied, setCopied] = useState(false)
 
-  const status = STATUS_META[redemption.status]
+  const isPhysical = isPhysicalRedemption(redemption)
+  const status =
+    isPhysical && redemption.pickupStatus && redemption.status !== 'expired'
+      ? PICKUP_STATUS_META[redemption.pickupStatus]
+      : STATUS_META[redemption.status]
   const StatusIcon = status.Icon
 
-  const showCode = !!redemption.code && isPendingRedemption(redemption)
+  const showCode = canShowRedemptionCode(redemption)
+  const showPendingCode = isPhysical && redemption.pickupStatus === 'en_route'
 
   const handleCopy = async () => {
     if (!redemption.code) return
@@ -149,7 +182,29 @@ const RedemptionCard = ({
         </div>
       </div>
 
-      {redemption.shopName && (
+      {isPhysical && redemption.shipAddress ? (
+        <div>
+          <p className="font-ui font-bold text-xs text-km0-blue-900">
+            {redemption.shipName}
+            {redemption.shipSize ? ` · ${redemption.shipSize}` : ''}
+          </p>
+          <p className="mt-1 font-body text-xs text-km0-blue-800/60">
+            {redemption.shipAddress}
+          </p>
+        </div>
+      ) : isPhysical && redemption.pickupShop ? (
+        <div>
+          <p className="font-ui font-bold text-xs text-km0-blue-900">
+            {t('redemptions.pickup_at', lang).replace(
+              '{shop}',
+              redemption.pickupShop.name
+            )}
+          </p>
+          <p className="mt-1 font-body text-xs text-km0-blue-800/60">
+            {redemption.pickupShop.address}
+          </p>
+        </div>
+      ) : redemption.shopName ? (
         <div>
           <p className="font-body text-[10px] uppercase tracking-wide text-km0-blue-800/50">
             {t('redemptions.shop', lang)}
@@ -158,6 +213,12 @@ const RedemptionCard = ({
             {redemption.shopName}
           </p>
         </div>
+      ) : null}
+
+      {showPendingCode && (
+        <p className="font-body text-xs text-muted-foreground">
+          {t('redemptions.pickup.code_pending', lang)}
+        </p>
       )}
 
       {showCode && (
@@ -280,7 +341,14 @@ const PremisCanjats = () => {
       <div className="w-full h-full bg-km0-beige-50 overflow-hidden flex justify-center">
         <div className="relative w-full max-w-[430px] h-full flex flex-col overflow-hidden bg-km0-beige-50">
           {/* Header */}
-          <ScreenHeader title={t('redemptions.title', lang)} />
+          <ScreenHeader
+            title={t('redemptions.title', lang)}
+            onBack={() => {
+              if (window.history.state?.idx > 0) navigate(-1)
+              else navigate('/home')
+            }}
+            backAriaLabel={t('common.back', lang)}
+          />
 
           {/* Lista */}
           <div
